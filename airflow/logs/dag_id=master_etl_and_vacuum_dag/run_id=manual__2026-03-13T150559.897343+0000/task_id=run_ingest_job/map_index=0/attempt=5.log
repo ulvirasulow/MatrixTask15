@@ -1,0 +1,209 @@
+[2026-03-13T15:22:11.413+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-03-13T15:22:11.448+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: master_etl_and_vacuum_dag.run_ingest_job manual__2026-03-13T15:05:59.897343+00:00 map_index=0 [queued]>
+[2026-03-13T15:22:11.460+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: master_etl_and_vacuum_dag.run_ingest_job manual__2026-03-13T15:05:59.897343+00:00 map_index=0 [queued]>
+[2026-03-13T15:22:11.462+0000] {taskinstance.py:2867} INFO - Starting attempt 5 of 5
+[2026-03-13T15:22:11.480+0000] {taskinstance.py:2890} INFO - Executing <Mapped(SparkSubmitOperator): run_ingest_job> on 2026-03-13 15:05:59.897343+00:00
+[2026-03-13T15:22:11.493+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'master_etl_and_vacuum_dag', 'run_ingest_job', 'manual__2026-03-13T15:05:59.897343+00:00', '--job-id', '37', '--raw', '--subdir', 'DAGS_FOLDER/master_pipeline_dag.py', '--cfg-path', '/tmp/tmpzjilc8_d', '--map-index', '0']
+[2026-03-13T15:22:11.497+0000] {standard_task_runner.py:105} INFO - Job 37: Subtask run_ingest_job
+[2026-03-13T15:22:11.510+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=1744) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-03-13T15:22:11.511+0000] {standard_task_runner.py:72} INFO - Started process 1745 to run task
+[2026-03-13T15:22:11.591+0000] {task_command.py:467} INFO - Running <TaskInstance: master_etl_and_vacuum_dag.run_ingest_job manual__2026-03-13T15:05:59.897343+00:00 map_index=0 [running]> on host eea3ad904adb
+[2026-03-13T15:22:11.715+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='master_etl_and_vacuum_dag' AIRFLOW_CTX_TASK_ID='run_ingest_job' AIRFLOW_CTX_EXECUTION_DATE='2026-03-13T15:05:59.897343+00:00' AIRFLOW_CTX_TRY_NUMBER='5' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-13T15:05:59.897343+00:00'
+[2026-03-13T15:22:11.717+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-03-13T15:22:11.738+0000] {base.py:84} INFO - Retrieving connection 'spark_default'
+[2026-03-13T15:22:11.742+0000] {spark_submit.py:474} INFO - Spark-Submit cmd: spark-submit --master local[*] --jars /opt/spark/jars/delta-spark_2.12-3.1.0.jar,/opt/spark/jars/delta-storage-3.1.0.jar,/opt/spark/jars/antlr4-runtime-4.9.3.jar,/opt/spark/jars/postgresql-42.7.3.jar,/opt/spark/jars/hadoop-aws-3.3.4.jar,/opt/spark/jars/aws-java-sdk-bundle-1.12.262.jar --name arrow-spark --deploy-mode client /opt/***/dags/spark_ingest.py --postgres_table test_table_1 --s3_path s3a://salam/delta_cedvel_1 --etl_date 2026-03-13
+[2026-03-13T15:22:13.678+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:13 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-03-13T15:22:15.379+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO SparkContext: Running Spark version 3.5.6
+[2026-03-13T15:22:15.380+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO SparkContext: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+[2026-03-13T15:22:15.381+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO SparkContext: Java version 17.0.18
+[2026-03-13T15:22:15.411+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO ResourceUtils: ==============================================================
+[2026-03-13T15:22:15.412+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-03-13T15:22:15.413+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO ResourceUtils: ==============================================================
+[2026-03-13T15:22:15.414+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO SparkContext: Submitted application: ingest_test_table_1
+[2026-03-13T15:22:15.434+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-03-13T15:22:15.441+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO ResourceProfile: Limiting resource is cpu
+[2026-03-13T15:22:15.442+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-03-13T15:22:15.494+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO SecurityManager: Changing view acls to: ***
+[2026-03-13T15:22:15.495+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO SecurityManager: Changing modify acls to: ***
+[2026-03-13T15:22:15.496+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO SecurityManager: Changing view acls groups to:
+[2026-03-13T15:22:15.496+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO SecurityManager: Changing modify acls groups to:
+[2026-03-13T15:22:15.497+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ***; groups with view permissions: EMPTY; users with modify permissions: ***; groups with modify permissions: EMPTY
+[2026-03-13T15:22:15.709+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO Utils: Successfully started service 'sparkDriver' on port 39275.
+[2026-03-13T15:22:15.734+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO SparkEnv: Registering MapOutputTracker
+[2026-03-13T15:22:15.772+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO SparkEnv: Registering BlockManagerMaster
+[2026-03-13T15:22:15.795+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-03-13T15:22:15.796+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-03-13T15:22:15.807+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-03-13T15:22:15.842+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-53138c63-7e2c-410b-b50e-571540cf6541
+[2026-03-13T15:22:15.867+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+[2026-03-13T15:22:15.894+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:15 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-03-13T15:22:16.045+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:16 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+[2026-03-13T15:22:16.116+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:16 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+[2026-03-13T15:22:16.163+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:16 INFO SparkContext: Added JAR /opt/spark/jars/delta-spark_2.12-3.1.0.jar at spark://eea3ad904adb:39275/jars/delta-spark_2.12-3.1.0.jar with timestamp 1773415335370
+[2026-03-13T15:22:16.164+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:16 INFO SparkContext: Added JAR /opt/spark/jars/delta-storage-3.1.0.jar at spark://eea3ad904adb:39275/jars/delta-storage-3.1.0.jar with timestamp 1773415335370
+[2026-03-13T15:22:16.166+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:16 INFO SparkContext: Added JAR /opt/spark/jars/antlr4-runtime-4.9.3.jar at spark://eea3ad904adb:39275/jars/antlr4-runtime-4.9.3.jar with timestamp 1773415335370
+[2026-03-13T15:22:16.167+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:16 INFO SparkContext: Added JAR /opt/spark/jars/postgresql-42.7.3.jar at spark://eea3ad904adb:39275/jars/postgresql-42.7.3.jar with timestamp 1773415335370
+[2026-03-13T15:22:16.168+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:16 INFO SparkContext: Added JAR /opt/spark/jars/hadoop-aws-3.3.4.jar at spark://eea3ad904adb:39275/jars/hadoop-aws-3.3.4.jar with timestamp 1773415335370
+[2026-03-13T15:22:16.169+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:16 INFO SparkContext: Added JAR /opt/spark/jars/aws-java-sdk-bundle-1.12.262.jar at spark://eea3ad904adb:39275/jars/aws-java-sdk-bundle-1.12.262.jar with timestamp 1773415335370
+[2026-03-13T15:22:16.245+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:16 INFO Executor: Starting executor ID driver on host eea3ad904adb
+[2026-03-13T15:22:16.246+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:16 INFO Executor: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+[2026-03-13T15:22:16.247+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:16 INFO Executor: Java version 17.0.18
+[2026-03-13T15:22:16.253+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:16 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+[2026-03-13T15:22:16.254+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:16 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@55cb241e for default.
+[2026-03-13T15:22:16.267+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:16 INFO Executor: Fetching spark://eea3ad904adb:39275/jars/aws-java-sdk-bundle-1.12.262.jar with timestamp 1773415335370
+[2026-03-13T15:22:16.320+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:16 INFO TransportClientFactory: Successfully created connection to eea3ad904adb/172.18.0.4:39275 after 27 ms (0 ms spent in bootstraps)
+[2026-03-13T15:22:16.328+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:16 INFO Utils: Fetching spark://eea3ad904adb:39275/jars/aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-88856227-1c1f-48dc-88c0-883f17b198b0/userFiles-874586ab-ccfa-47bb-8076-ecbc3c5528c6/fetchFileTemp3143175917791819432.tmp
+[2026-03-13T15:22:18.901+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:18 INFO Executor: Adding file:/tmp/spark-88856227-1c1f-48dc-88c0-883f17b198b0/userFiles-874586ab-ccfa-47bb-8076-ecbc3c5528c6/aws-java-sdk-bundle-1.12.262.jar to class loader default
+[2026-03-13T15:22:18.902+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:18 INFO Executor: Fetching spark://eea3ad904adb:39275/jars/postgresql-42.7.3.jar with timestamp 1773415335370
+[2026-03-13T15:22:18.903+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:18 INFO Utils: Fetching spark://eea3ad904adb:39275/jars/postgresql-42.7.3.jar to /tmp/spark-88856227-1c1f-48dc-88c0-883f17b198b0/userFiles-874586ab-ccfa-47bb-8076-ecbc3c5528c6/fetchFileTemp4698648681059745669.tmp
+[2026-03-13T15:22:19.031+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO Executor: Adding file:/tmp/spark-88856227-1c1f-48dc-88c0-883f17b198b0/userFiles-874586ab-ccfa-47bb-8076-ecbc3c5528c6/postgresql-42.7.3.jar to class loader default
+[2026-03-13T15:22:19.034+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO Executor: Fetching spark://eea3ad904adb:39275/jars/delta-storage-3.1.0.jar with timestamp 1773415335370
+[2026-03-13T15:22:19.036+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO Utils: Fetching spark://eea3ad904adb:39275/jars/delta-storage-3.1.0.jar to /tmp/spark-88856227-1c1f-48dc-88c0-883f17b198b0/userFiles-874586ab-ccfa-47bb-8076-ecbc3c5528c6/fetchFileTemp9147987931924730341.tmp
+[2026-03-13T15:22:19.053+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO Executor: Adding file:/tmp/spark-88856227-1c1f-48dc-88c0-883f17b198b0/userFiles-874586ab-ccfa-47bb-8076-ecbc3c5528c6/delta-storage-3.1.0.jar to class loader default
+[2026-03-13T15:22:19.054+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO Executor: Fetching spark://eea3ad904adb:39275/jars/delta-spark_2.12-3.1.0.jar with timestamp 1773415335370
+[2026-03-13T15:22:19.056+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO Utils: Fetching spark://eea3ad904adb:39275/jars/delta-spark_2.12-3.1.0.jar to /tmp/spark-88856227-1c1f-48dc-88c0-883f17b198b0/userFiles-874586ab-ccfa-47bb-8076-ecbc3c5528c6/fetchFileTemp13768174229292118371.tmp
+[2026-03-13T15:22:19.154+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO Executor: Adding file:/tmp/spark-88856227-1c1f-48dc-88c0-883f17b198b0/userFiles-874586ab-ccfa-47bb-8076-ecbc3c5528c6/delta-spark_2.12-3.1.0.jar to class loader default
+[2026-03-13T15:22:19.155+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO Executor: Fetching spark://eea3ad904adb:39275/jars/hadoop-aws-3.3.4.jar with timestamp 1773415335370
+[2026-03-13T15:22:19.156+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO Utils: Fetching spark://eea3ad904adb:39275/jars/hadoop-aws-3.3.4.jar to /tmp/spark-88856227-1c1f-48dc-88c0-883f17b198b0/userFiles-874586ab-ccfa-47bb-8076-ecbc3c5528c6/fetchFileTemp4126786287717886337.tmp
+[2026-03-13T15:22:19.189+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO Executor: Adding file:/tmp/spark-88856227-1c1f-48dc-88c0-883f17b198b0/userFiles-874586ab-ccfa-47bb-8076-ecbc3c5528c6/hadoop-aws-3.3.4.jar to class loader default
+[2026-03-13T15:22:19.190+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO Executor: Fetching spark://eea3ad904adb:39275/jars/antlr4-runtime-4.9.3.jar with timestamp 1773415335370
+[2026-03-13T15:22:19.190+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO Utils: Fetching spark://eea3ad904adb:39275/jars/antlr4-runtime-4.9.3.jar to /tmp/spark-88856227-1c1f-48dc-88c0-883f17b198b0/userFiles-874586ab-ccfa-47bb-8076-ecbc3c5528c6/fetchFileTemp3940233445646765737.tmp
+[2026-03-13T15:22:19.228+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO Executor: Adding file:/tmp/spark-88856227-1c1f-48dc-88c0-883f17b198b0/userFiles-874586ab-ccfa-47bb-8076-ecbc3c5528c6/antlr4-runtime-4.9.3.jar to class loader default
+[2026-03-13T15:22:19.247+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 43463.
+[2026-03-13T15:22:19.248+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO NettyBlockTransferService: Server created on eea3ad904adb:43463
+[2026-03-13T15:22:19.253+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-03-13T15:22:19.269+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, eea3ad904adb, 43463, None)
+[2026-03-13T15:22:19.275+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO BlockManagerMasterEndpoint: Registering block manager eea3ad904adb:43463 with 434.4 MiB RAM, BlockManagerId(driver, eea3ad904adb, 43463, None)
+[2026-03-13T15:22:19.286+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, eea3ad904adb, 43463, None)
+[2026-03-13T15:22:19.288+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, eea3ad904adb, 43463, None)
+[2026-03-13T15:22:19.904+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+[2026-03-13T15:22:19.907+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:19 INFO SharedState: Warehouse path is 'file:/opt/***/spark-warehouse'.
+[2026-03-13T15:22:22.850+0000] {spark_submit.py:644} INFO - Traceback (most recent call last):
+[2026-03-13T15:22:22.852+0000] {spark_submit.py:644} INFO - File "/opt/***/dags/spark_ingest.py", line 45, in <module>
+[2026-03-13T15:22:22.855+0000] {spark_submit.py:644} INFO - .load()
+[2026-03-13T15:22:22.857+0000] {spark_submit.py:644} INFO - ^^^^^^
+[2026-03-13T15:22:22.859+0000] {spark_submit.py:644} INFO - File "/home/***/.local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/readwriter.py", line 314, in load
+[2026-03-13T15:22:22.861+0000] {spark_submit.py:644} INFO - File "/home/***/.local/lib/python3.12/site-packages/pyspark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+[2026-03-13T15:22:22.862+0000] {spark_submit.py:644} INFO - File "/home/***/.local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+[2026-03-13T15:22:22.863+0000] {spark_submit.py:644} INFO - File "/home/***/.local/lib/python3.12/site-packages/pyspark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 326, in get_return_value
+[2026-03-13T15:22:22.864+0000] {spark_submit.py:644} INFO - py4j.protocol.Py4JJavaError: An error occurred while calling o47.load.
+[2026-03-13T15:22:22.865+0000] {spark_submit.py:644} INFO - : org.postgresql.util.PSQLException: ERROR: relation "test_table_1" does not exist
+[2026-03-13T15:22:22.866+0000] {spark_submit.py:644} INFO - Position: 15
+[2026-03-13T15:22:22.867+0000] {spark_submit.py:644} INFO - at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2725)
+[2026-03-13T15:22:22.870+0000] {spark_submit.py:644} INFO - at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2412)
+[2026-03-13T15:22:22.871+0000] {spark_submit.py:644} INFO - at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:371)
+[2026-03-13T15:22:22.872+0000] {spark_submit.py:644} INFO - at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:502)
+[2026-03-13T15:22:22.872+0000] {spark_submit.py:644} INFO - at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:419)
+[2026-03-13T15:22:22.873+0000] {spark_submit.py:644} INFO - at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:194)
+[2026-03-13T15:22:22.874+0000] {spark_submit.py:644} INFO - at org.postgresql.jdbc.PgPreparedStatement.executeQuery(PgPreparedStatement.java:137)
+[2026-03-13T15:22:22.875+0000] {spark_submit.py:644} INFO - at org.apache.spark.sql.execution.datasources.jdbc.JDBCRDD$.getQueryOutputSchema(JDBCRDD.scala:68)
+[2026-03-13T15:22:22.875+0000] {spark_submit.py:644} INFO - at org.apache.spark.sql.execution.datasources.jdbc.JDBCRDD$.resolveTable(JDBCRDD.scala:58)
+[2026-03-13T15:22:22.876+0000] {spark_submit.py:644} INFO - at org.apache.spark.sql.execution.datasources.jdbc.JDBCRelation$.getSchema(JDBCRelation.scala:241)
+[2026-03-13T15:22:22.876+0000] {spark_submit.py:644} INFO - at org.apache.spark.sql.execution.datasources.jdbc.JdbcRelationProvider.createRelation(JdbcRelationProvider.scala:37)
+[2026-03-13T15:22:22.877+0000] {spark_submit.py:644} INFO - at org.apache.spark.sql.execution.datasources.DataSource.resolveRelation(DataSource.scala:346)
+[2026-03-13T15:22:22.878+0000] {spark_submit.py:644} INFO - at org.apache.spark.sql.DataFrameReader.loadV1Source(DataFrameReader.scala:229)
+[2026-03-13T15:22:22.878+0000] {spark_submit.py:644} INFO - at org.apache.spark.sql.DataFrameReader.$anonfun$load$2(DataFrameReader.scala:211)
+[2026-03-13T15:22:22.879+0000] {spark_submit.py:644} INFO - at scala.Option.getOrElse(Option.scala:189)
+[2026-03-13T15:22:22.880+0000] {spark_submit.py:644} INFO - at org.apache.spark.sql.DataFrameReader.load(DataFrameReader.scala:211)
+[2026-03-13T15:22:22.880+0000] {spark_submit.py:644} INFO - at org.apache.spark.sql.DataFrameReader.load(DataFrameReader.scala:172)
+[2026-03-13T15:22:22.882+0000] {spark_submit.py:644} INFO - at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[2026-03-13T15:22:22.883+0000] {spark_submit.py:644} INFO - at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[2026-03-13T15:22:22.885+0000] {spark_submit.py:644} INFO - at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[2026-03-13T15:22:22.885+0000] {spark_submit.py:644} INFO - at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[2026-03-13T15:22:22.886+0000] {spark_submit.py:644} INFO - at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+[2026-03-13T15:22:22.887+0000] {spark_submit.py:644} INFO - at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2026-03-13T15:22:22.887+0000] {spark_submit.py:644} INFO - at py4j.Gateway.invoke(Gateway.java:282)
+[2026-03-13T15:22:22.888+0000] {spark_submit.py:644} INFO - at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+[2026-03-13T15:22:22.889+0000] {spark_submit.py:644} INFO - at py4j.commands.CallCommand.execute(CallCommand.java:79)
+[2026-03-13T15:22:22.889+0000] {spark_submit.py:644} INFO - at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+[2026-03-13T15:22:22.890+0000] {spark_submit.py:644} INFO - at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+[2026-03-13T15:22:22.891+0000] {spark_submit.py:644} INFO - at java.base/java.lang.Thread.run(Thread.java:840)
+[2026-03-13T15:22:22.894+0000] {spark_submit.py:644} INFO - 
+[2026-03-13T15:22:23.438+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:23 INFO SparkContext: Invoking stop() from shutdown hook
+[2026-03-13T15:22:23.439+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:23 INFO SparkContext: SparkContext is stopping with exitCode 0.
+[2026-03-13T15:22:23.479+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:23 INFO SparkUI: Stopped Spark web UI at http://eea3ad904adb:4040
+[2026-03-13T15:22:23.527+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:23 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+[2026-03-13T15:22:23.567+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:23 INFO MemoryStore: MemoryStore cleared
+[2026-03-13T15:22:23.568+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:23 INFO BlockManager: BlockManager stopped
+[2026-03-13T15:22:23.579+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:23 INFO BlockManagerMaster: BlockManagerMaster stopped
+[2026-03-13T15:22:23.589+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:23 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+[2026-03-13T15:22:23.744+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:23 INFO SparkContext: Successfully stopped SparkContext
+[2026-03-13T15:22:23.748+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:23 INFO ShutdownHookManager: Shutdown hook called
+[2026-03-13T15:22:23.750+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:23 INFO ShutdownHookManager: Deleting directory /tmp/spark-88856227-1c1f-48dc-88c0-883f17b198b0/pyspark-efcac723-35fa-49df-8f4d-ad126bdce389
+[2026-03-13T15:22:23.771+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:23 INFO ShutdownHookManager: Deleting directory /tmp/spark-57a4cb24-e624-4918-962f-825e0e56890a
+[2026-03-13T15:22:23.796+0000] {spark_submit.py:644} INFO - 26/03/13 15:22:23 INFO ShutdownHookManager: Deleting directory /tmp/spark-88856227-1c1f-48dc-88c0-883f17b198b0
+[2026-03-13T15:22:23.360+0000] {taskinstance.py:3313} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/apache/spark/operators/spark_submit.py", line 197, in execute
+    self._hook.submit(self.application)
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/apache/spark/hooks/spark_submit.py", line 566, in submit
+    raise AirflowException(
+airflow.exceptions.AirflowException: Cannot execute: spark-submit --master local[*] --jars /opt/spark/jars/delta-spark_2.12-3.1.0.jar,/opt/spark/jars/delta-storage-3.1.0.jar,/opt/spark/jars/antlr4-runtime-4.9.3.jar,/opt/spark/jars/postgresql-42.7.3.jar,/opt/spark/jars/hadoop-aws-3.3.4.jar,/opt/spark/jars/aws-java-sdk-bundle-1.12.262.jar --name arrow-spark --deploy-mode client /opt/***/dags/spark_ingest.py --postgres_table test_table_1 --s3_path s3a://salam/delta_cedvel_1 --etl_date 2026-03-13. Error code is: 1.
+[2026-03-13T15:22:22.113+0000] {taskinstance.py:1226} INFO - Marking task as FAILED. dag_id=master_etl_and_vacuum_dag, task_id=run_ingest_job, run_id=manual__2026-03-13T15:05:59.897343+00:00, map_index=0, execution_date=20260313T150559, start_date=20260313T152211, end_date=20260313T152223
+[2026-03-13T15:22:22.226+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-03-13T15:22:22.230+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 37 for task run_ingest_job (Cannot execute: spark-submit --master local[*] --jars /opt/spark/jars/delta-spark_2.12-3.1.0.jar,/opt/spark/jars/delta-storage-3.1.0.jar,/opt/spark/jars/antlr4-runtime-4.9.3.jar,/opt/spark/jars/postgresql-42.7.3.jar,/opt/spark/jars/hadoop-aws-3.3.4.jar,/opt/spark/jars/aws-java-sdk-bundle-1.12.262.jar --name arrow-spark --deploy-mode client /opt/***/dags/spark_ingest.py --postgres_table test_table_1 --s3_path s3a://salam/delta_cedvel_1 --etl_date 2026-03-13. Error code is: 1.; 1745)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3006, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 274, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3161, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3185, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/apache/spark/operators/spark_submit.py", line 197, in execute
+    self._hook.submit(self.application)
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/apache/spark/hooks/spark_submit.py", line 566, in submit
+    raise AirflowException(
+airflow.exceptions.AirflowException: Cannot execute: spark-submit --master local[*] --jars /opt/spark/jars/delta-spark_2.12-3.1.0.jar,/opt/spark/jars/delta-storage-3.1.0.jar,/opt/spark/jars/antlr4-runtime-4.9.3.jar,/opt/spark/jars/postgresql-42.7.3.jar,/opt/spark/jars/hadoop-aws-3.3.4.jar,/opt/spark/jars/aws-java-sdk-bundle-1.12.262.jar --name arrow-spark --deploy-mode client /opt/***/dags/spark_ingest.py --postgres_table test_table_1 --s3_path s3a://salam/delta_cedvel_1 --etl_date 2026-03-13. Error code is: 1.
+[2026-03-13T15:22:22.259+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-03-13T15:22:22.384+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-03-13T15:22:22.399+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

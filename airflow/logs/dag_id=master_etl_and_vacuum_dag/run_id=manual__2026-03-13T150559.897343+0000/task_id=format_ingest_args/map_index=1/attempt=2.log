@@ -1,0 +1,17 @@
+[2026-03-13T15:11:37.318+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-03-13T15:11:37.367+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: master_etl_and_vacuum_dag.format_ingest_args manual__2026-03-13T15:05:59.897343+00:00 map_index=1 [queued]>
+[2026-03-13T15:11:37.384+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: master_etl_and_vacuum_dag.format_ingest_args manual__2026-03-13T15:05:59.897343+00:00 map_index=1 [queued]>
+[2026-03-13T15:11:37.385+0000] {taskinstance.py:2867} INFO - Starting attempt 2 of 2
+[2026-03-13T15:11:37.415+0000] {taskinstance.py:2890} INFO - Executing <Mapped(_PythonDecoratedOperator): format_ingest_args> on 2026-03-13 15:05:59.897343+00:00
+[2026-03-13T15:11:37.432+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'master_etl_and_vacuum_dag', 'format_ingest_args', 'manual__2026-03-13T15:05:59.897343+00:00', '--job-id', '16', '--raw', '--subdir', 'DAGS_FOLDER/master_pipeline_dag.py', '--cfg-path', '/tmp/tmp0d_c2vtk', '--map-index', '1']
+[2026-03-13T15:11:37.439+0000] {standard_task_runner.py:105} INFO - Job 16: Subtask format_ingest_args
+[2026-03-13T15:11:37.441+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=929) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-03-13T15:11:37.442+0000] {standard_task_runner.py:72} INFO - Started process 935 to run task
+[2026-03-13T15:11:37.608+0000] {task_command.py:467} INFO - Running <TaskInstance: master_etl_and_vacuum_dag.format_ingest_args manual__2026-03-13T15:05:59.897343+00:00 map_index=1 [running]> on host eea3ad904adb
+[2026-03-13T15:11:37.824+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='master_etl_and_vacuum_dag' AIRFLOW_CTX_TASK_ID='format_ingest_args' AIRFLOW_CTX_EXECUTION_DATE='2026-03-13T15:05:59.897343+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-13T15:05:59.897343+00:00'
+[2026-03-13T15:11:37.826+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-03-13T15:11:37.829+0000] {python.py:240} INFO - Done. Returned value was: ['--postgres_table', 'products', '--s3_path', 's3a://salam/delta_cedvel_2', '--etl_date', '2026-03-13']
+[2026-03-13T15:11:37.876+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-03-13T15:11:37.877+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=master_etl_and_vacuum_dag, task_id=format_ingest_args, run_id=manual__2026-03-13T15:05:59.897343+00:00, map_index=1, execution_date=20260313T150559, start_date=20260313T151137, end_date=20260313T151137
+[2026-03-13T15:11:37.949+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-03-13T15:11:37.968+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

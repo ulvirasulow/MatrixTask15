@@ -1,0 +1,18 @@
+[2026-03-13T15:11:34.772+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-03-13T15:11:34.832+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: master_etl_and_vacuum_dag.get_vacuum_configs manual__2026-03-13T15:05:59.897343+00:00 [queued]>
+[2026-03-13T15:11:34.851+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: master_etl_and_vacuum_dag.get_vacuum_configs manual__2026-03-13T15:05:59.897343+00:00 [queued]>
+[2026-03-13T15:11:34.852+0000] {taskinstance.py:2867} INFO - Starting attempt 2 of 2
+[2026-03-13T15:11:34.885+0000] {taskinstance.py:2890} INFO - Executing <Task(_PythonDecoratedOperator): get_vacuum_configs> on 2026-03-13 15:05:59.897343+00:00
+[2026-03-13T15:11:34.900+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'master_etl_and_vacuum_dag', 'get_vacuum_configs', 'manual__2026-03-13T15:05:59.897343+00:00', '--job-id', '13', '--raw', '--subdir', 'DAGS_FOLDER/master_pipeline_dag.py', '--cfg-path', '/tmp/tmpw1fj_gar']
+[2026-03-13T15:11:34.908+0000] {standard_task_runner.py:105} INFO - Job 13: Subtask get_vacuum_configs
+[2026-03-13T15:11:34.909+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=921) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-03-13T15:11:34.911+0000] {standard_task_runner.py:72} INFO - Started process 924 to run task
+[2026-03-13T15:11:35.055+0000] {task_command.py:467} INFO - Running <TaskInstance: master_etl_and_vacuum_dag.get_vacuum_configs manual__2026-03-13T15:05:59.897343+00:00 [running]> on host eea3ad904adb
+[2026-03-13T15:11:35.279+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='master_etl_and_vacuum_dag' AIRFLOW_CTX_TASK_ID='get_vacuum_configs' AIRFLOW_CTX_EXECUTION_DATE='2026-03-13T15:05:59.897343+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-13T15:05:59.897343+00:00'
+[2026-03-13T15:11:35.284+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-03-13T15:11:35.336+0000] {python.py:240} INFO - Done. Returned value was: [{'s3_path': 's3a://salam/delta_cedvel_1', 'retention_hours': 0}, {'s3_path': 's3a://salam/delta_cedvel_2', 'retention_hours': 0}]
+[2026-03-13T15:11:35.411+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-03-13T15:11:35.413+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=master_etl_and_vacuum_dag, task_id=get_vacuum_configs, run_id=manual__2026-03-13T15:05:59.897343+00:00, execution_date=20260313T150559, start_date=20260313T151134, end_date=20260313T151135
+[2026-03-13T15:11:35.484+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-03-13T15:11:35.616+0000] {taskinstance.py:3901} INFO - 2 downstream tasks scheduled from follow-on schedule check
+[2026-03-13T15:11:35.620+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

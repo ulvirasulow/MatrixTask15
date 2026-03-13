@@ -1,0 +1,733 @@
+[2026-03-13T15:24:54.285+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-03-13T15:24:54.324+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: master_etl_and_vacuum_dag.run_ingest_job manual__2026-03-13T15:22:20.007941+00:00 map_index=0 [queued]>
+[2026-03-13T15:24:54.337+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: master_etl_and_vacuum_dag.run_ingest_job manual__2026-03-13T15:22:20.007941+00:00 map_index=0 [queued]>
+[2026-03-13T15:24:54.338+0000] {taskinstance.py:2867} INFO - Starting attempt 2 of 2
+[2026-03-13T15:24:54.358+0000] {taskinstance.py:2890} INFO - Executing <Mapped(SparkSubmitOperator): run_ingest_job> on 2026-03-13 15:22:20.007941+00:00
+[2026-03-13T15:24:54.368+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'master_etl_and_vacuum_dag', 'run_ingest_job', 'manual__2026-03-13T15:22:20.007941+00:00', '--job-id', '47', '--raw', '--subdir', 'DAGS_FOLDER/master_pipeline_dag.py', '--cfg-path', '/tmp/tmp8qxxvmcq', '--map-index', '0']
+[2026-03-13T15:24:54.371+0000] {standard_task_runner.py:105} INFO - Job 47: Subtask run_ingest_job
+[2026-03-13T15:24:54.401+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=2183) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-03-13T15:24:54.402+0000] {standard_task_runner.py:72} INFO - Started process 2184 to run task
+[2026-03-13T15:24:54.471+0000] {task_command.py:467} INFO - Running <TaskInstance: master_etl_and_vacuum_dag.run_ingest_job manual__2026-03-13T15:22:20.007941+00:00 map_index=0 [running]> on host eea3ad904adb
+[2026-03-13T15:24:54.593+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='master_etl_and_vacuum_dag' AIRFLOW_CTX_TASK_ID='run_ingest_job' AIRFLOW_CTX_EXECUTION_DATE='2026-03-13T15:22:20.007941+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-13T15:22:20.007941+00:00'
+[2026-03-13T15:24:54.594+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-03-13T15:24:54.619+0000] {base.py:84} INFO - Retrieving connection 'spark_default'
+[2026-03-13T15:24:54.623+0000] {spark_submit.py:474} INFO - Spark-Submit cmd: spark-submit --master local[*] --jars /opt/spark/jars/delta-spark_2.12-3.1.0.jar,/opt/spark/jars/delta-storage-3.1.0.jar,/opt/spark/jars/antlr4-runtime-4.9.3.jar,/opt/spark/jars/postgresql-42.7.3.jar,/opt/spark/jars/hadoop-aws-3.3.4.jar,/opt/spark/jars/aws-java-sdk-bundle-1.12.262.jar --name arrow-spark --deploy-mode client /opt/***/dags/spark_ingest.py --postgres_table test_table_1 --s3_path s3a://salam/delta_cedvel_1 --etl_date 2026-03-13
+[2026-03-13T15:24:56.487+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:56 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-03-13T15:24:58.150+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SparkContext: Running Spark version 3.5.6
+[2026-03-13T15:24:58.151+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SparkContext: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+[2026-03-13T15:24:58.152+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SparkContext: Java version 17.0.18
+[2026-03-13T15:24:58.181+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO ResourceUtils: ==============================================================
+[2026-03-13T15:24:58.182+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-03-13T15:24:58.183+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO ResourceUtils: ==============================================================
+[2026-03-13T15:24:58.184+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SparkContext: Submitted application: ingest_test_table_1
+[2026-03-13T15:24:58.204+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-03-13T15:24:58.212+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO ResourceProfile: Limiting resource is cpu
+[2026-03-13T15:24:58.213+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-03-13T15:24:58.265+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SecurityManager: Changing view acls to: ***
+[2026-03-13T15:24:58.266+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SecurityManager: Changing modify acls to: ***
+[2026-03-13T15:24:58.267+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SecurityManager: Changing view acls groups to:
+[2026-03-13T15:24:58.268+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SecurityManager: Changing modify acls groups to:
+[2026-03-13T15:24:58.268+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ***; groups with view permissions: EMPTY; users with modify permissions: ***; groups with modify permissions: EMPTY
+[2026-03-13T15:24:58.494+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO Utils: Successfully started service 'sparkDriver' on port 42155.
+[2026-03-13T15:24:58.522+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SparkEnv: Registering MapOutputTracker
+[2026-03-13T15:24:58.558+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SparkEnv: Registering BlockManagerMaster
+[2026-03-13T15:24:58.580+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-03-13T15:24:58.581+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-03-13T15:24:58.590+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-03-13T15:24:58.613+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-1a9a5203-2408-4081-b60d-cad7fddff47b
+[2026-03-13T15:24:58.631+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+[2026-03-13T15:24:58.652+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-03-13T15:24:58.802+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+[2026-03-13T15:24:58.869+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+[2026-03-13T15:24:58.924+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SparkContext: Added JAR /opt/spark/jars/delta-spark_2.12-3.1.0.jar at spark://eea3ad904adb:42155/jars/delta-spark_2.12-3.1.0.jar with timestamp 1773415498143
+[2026-03-13T15:24:58.925+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SparkContext: Added JAR /opt/spark/jars/delta-storage-3.1.0.jar at spark://eea3ad904adb:42155/jars/delta-storage-3.1.0.jar with timestamp 1773415498143
+[2026-03-13T15:24:58.926+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SparkContext: Added JAR /opt/spark/jars/antlr4-runtime-4.9.3.jar at spark://eea3ad904adb:42155/jars/antlr4-runtime-4.9.3.jar with timestamp 1773415498143
+[2026-03-13T15:24:58.927+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SparkContext: Added JAR /opt/spark/jars/postgresql-42.7.3.jar at spark://eea3ad904adb:42155/jars/postgresql-42.7.3.jar with timestamp 1773415498143
+[2026-03-13T15:24:58.928+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SparkContext: Added JAR /opt/spark/jars/hadoop-aws-3.3.4.jar at spark://eea3ad904adb:42155/jars/hadoop-aws-3.3.4.jar with timestamp 1773415498143
+[2026-03-13T15:24:58.929+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:58 INFO SparkContext: Added JAR /opt/spark/jars/aws-java-sdk-bundle-1.12.262.jar at spark://eea3ad904adb:42155/jars/aws-java-sdk-bundle-1.12.262.jar with timestamp 1773415498143
+[2026-03-13T15:24:59.021+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:59 INFO Executor: Starting executor ID driver on host eea3ad904adb
+[2026-03-13T15:24:59.023+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:59 INFO Executor: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+[2026-03-13T15:24:59.024+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:59 INFO Executor: Java version 17.0.18
+[2026-03-13T15:24:59.034+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:59 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+[2026-03-13T15:24:59.036+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:59 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@55cb241e for default.
+[2026-03-13T15:24:59.059+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:59 INFO Executor: Fetching spark://eea3ad904adb:42155/jars/postgresql-42.7.3.jar with timestamp 1773415498143
+[2026-03-13T15:24:59.152+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:59 INFO TransportClientFactory: Successfully created connection to eea3ad904adb/172.18.0.4:42155 after 41 ms (0 ms spent in bootstraps)
+[2026-03-13T15:24:59.159+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:59 INFO Utils: Fetching spark://eea3ad904adb:42155/jars/postgresql-42.7.3.jar to /tmp/spark-46d75544-8980-4431-8073-90f79f9fe2ae/userFiles-03e0850f-d026-4530-b7c8-cf9865c42785/fetchFileTemp4669001943452573152.tmp
+[2026-03-13T15:24:59.222+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:59 INFO Executor: Adding file:/tmp/spark-46d75544-8980-4431-8073-90f79f9fe2ae/userFiles-03e0850f-d026-4530-b7c8-cf9865c42785/postgresql-42.7.3.jar to class loader default
+[2026-03-13T15:24:59.222+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:59 INFO Executor: Fetching spark://eea3ad904adb:42155/jars/aws-java-sdk-bundle-1.12.262.jar with timestamp 1773415498143
+[2026-03-13T15:24:59.225+0000] {spark_submit.py:644} INFO - 26/03/13 15:24:59 INFO Utils: Fetching spark://eea3ad904adb:42155/jars/aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-46d75544-8980-4431-8073-90f79f9fe2ae/userFiles-03e0850f-d026-4530-b7c8-cf9865c42785/fetchFileTemp15940643261519997494.tmp
+[2026-03-13T15:25:01.187+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO Executor: Adding file:/tmp/spark-46d75544-8980-4431-8073-90f79f9fe2ae/userFiles-03e0850f-d026-4530-b7c8-cf9865c42785/aws-java-sdk-bundle-1.12.262.jar to class loader default
+[2026-03-13T15:25:01.189+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO Executor: Fetching spark://eea3ad904adb:42155/jars/antlr4-runtime-4.9.3.jar with timestamp 1773415498143
+[2026-03-13T15:25:01.192+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO Utils: Fetching spark://eea3ad904adb:42155/jars/antlr4-runtime-4.9.3.jar to /tmp/spark-46d75544-8980-4431-8073-90f79f9fe2ae/userFiles-03e0850f-d026-4530-b7c8-cf9865c42785/fetchFileTemp11765083224394972798.tmp
+[2026-03-13T15:25:01.242+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO Executor: Adding file:/tmp/spark-46d75544-8980-4431-8073-90f79f9fe2ae/userFiles-03e0850f-d026-4530-b7c8-cf9865c42785/antlr4-runtime-4.9.3.jar to class loader default
+[2026-03-13T15:25:01.243+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO Executor: Fetching spark://eea3ad904adb:42155/jars/delta-spark_2.12-3.1.0.jar with timestamp 1773415498143
+[2026-03-13T15:25:01.246+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO Utils: Fetching spark://eea3ad904adb:42155/jars/delta-spark_2.12-3.1.0.jar to /tmp/spark-46d75544-8980-4431-8073-90f79f9fe2ae/userFiles-03e0850f-d026-4530-b7c8-cf9865c42785/fetchFileTemp13546327391065753142.tmp
+[2026-03-13T15:25:01.385+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO Executor: Adding file:/tmp/spark-46d75544-8980-4431-8073-90f79f9fe2ae/userFiles-03e0850f-d026-4530-b7c8-cf9865c42785/delta-spark_2.12-3.1.0.jar to class loader default
+[2026-03-13T15:25:01.387+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO Executor: Fetching spark://eea3ad904adb:42155/jars/delta-storage-3.1.0.jar with timestamp 1773415498143
+[2026-03-13T15:25:01.394+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO Utils: Fetching spark://eea3ad904adb:42155/jars/delta-storage-3.1.0.jar to /tmp/spark-46d75544-8980-4431-8073-90f79f9fe2ae/userFiles-03e0850f-d026-4530-b7c8-cf9865c42785/fetchFileTemp14051869242960334464.tmp
+[2026-03-13T15:25:01.481+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO Executor: Adding file:/tmp/spark-46d75544-8980-4431-8073-90f79f9fe2ae/userFiles-03e0850f-d026-4530-b7c8-cf9865c42785/delta-storage-3.1.0.jar to class loader default
+[2026-03-13T15:25:01.482+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO Executor: Fetching spark://eea3ad904adb:42155/jars/hadoop-aws-3.3.4.jar with timestamp 1773415498143
+[2026-03-13T15:25:01.483+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO Utils: Fetching spark://eea3ad904adb:42155/jars/hadoop-aws-3.3.4.jar to /tmp/spark-46d75544-8980-4431-8073-90f79f9fe2ae/userFiles-03e0850f-d026-4530-b7c8-cf9865c42785/fetchFileTemp18201232375519440536.tmp
+[2026-03-13T15:25:01.520+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO Executor: Adding file:/tmp/spark-46d75544-8980-4431-8073-90f79f9fe2ae/userFiles-03e0850f-d026-4530-b7c8-cf9865c42785/hadoop-aws-3.3.4.jar to class loader default
+[2026-03-13T15:25:01.554+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 44463.
+[2026-03-13T15:25:01.555+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO NettyBlockTransferService: Server created on eea3ad904adb:44463
+[2026-03-13T15:25:01.559+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-03-13T15:25:01.570+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, eea3ad904adb, 44463, None)
+[2026-03-13T15:25:01.578+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO BlockManagerMasterEndpoint: Registering block manager eea3ad904adb:44463 with 434.4 MiB RAM, BlockManagerId(driver, eea3ad904adb, 44463, None)
+[2026-03-13T15:25:01.583+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, eea3ad904adb, 44463, None)
+[2026-03-13T15:25:01.586+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:01 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, eea3ad904adb, 44463, None)
+[2026-03-13T15:25:02.473+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:02 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+[2026-03-13T15:25:02.483+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:02 INFO SharedState: Warehouse path is 'file:/opt/***/spark-warehouse'.
+[2026-03-13T15:25:07.698+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:07 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[2026-03-13T15:25:07.718+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:07 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+[2026-03-13T15:25:07.720+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:07 INFO MetricsSystemImpl: s3a-file-system metrics system started
+[2026-03-13T15:25:08.691+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:08 INFO DelegatingLogStore: LogStore `LogStoreAdapter(io.delta.storage.S3SingleDriverLogStore)` is used for scheme `s3a`
+[2026-03-13T15:25:08.962+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:08 INFO DeltaLog: Creating initial snapshot without metadata, because the directory is empty
+[2026-03-13T15:25:10.350+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO InitialSnapshot: [tableId=b8206414-b9b8-43b3-8d3f-83b8ba36ad6b] Created snapshot InitialSnapshot(path=s3a://salam/delta_cedvel_1/_delta_log, version=-1, metadata=Metadata(e91b9e13-446f-42f5-9486-8b2789988ea5,null,null,Format(parquet,Map()),null,List(),Map(),Some(1773415510339)), logSegment=LogSegment(s3a://salam/delta_cedvel_1/_delta_log,-1,List(),org.apache.spark.sql.delta.EmptyCheckpointProvider$@44272ca0,-1), checksumOpt=None)
+[2026-03-13T15:25:10.457+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO DeltaLog: No delta log found for the Delta table at s3a://salam/delta_cedvel_1/_delta_log
+[2026-03-13T15:25:10.458+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO InitialSnapshot: [tableId=e91b9e13-446f-42f5-9486-8b2789988ea5] Created snapshot InitialSnapshot(path=s3a://salam/delta_cedvel_1/_delta_log, version=-1, metadata=Metadata(69fb8346-1bc9-4c3d-b037-a87fb9858e7e,null,null,Format(parquet,Map()),null,List(),Map(),Some(1773415510457)), logSegment=LogSegment(s3a://salam/delta_cedvel_1/_delta_log,-1,List(),org.apache.spark.sql.delta.EmptyCheckpointProvider$@44272ca0,-1), checksumOpt=None)
+[2026-03-13T15:25:10.732+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO OptimisticTransaction: [tableId=69fb8346,txnId=626c8ff5] Updated metadata from - to Metadata(a03bcd7d-d3fe-4b56-b63d-a6deef16e2e0,null,null,Format(parquet,Map()),{"type":"struct","fields":[{"name":"id","type":"integer","nullable":true,"metadata":{"isSigned":true,"scale":0}},{"name":"name","type":"string","nullable":true,"metadata":{"__CHAR_VARCHAR_TYPE_STRING":"varchar(50)","isSigned":false,"scale":0}},{"name":"etl_date","type":"string","nullable":true,"metadata":{}}]},List(),Map(),Some(1773415510688))
+[2026-03-13T15:25:11.352+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:11 INFO ParquetUtils: Using default output committer for Parquet: org.apache.parquet.hadoop.ParquetOutputCommitter
+[2026-03-13T15:25:11.847+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:11 INFO CodeGenerator: Code generated in 209.282229 ms
+[2026-03-13T15:25:10.119+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO SparkContext: Starting job: save at NativeMethodAccessorImpl.java:0
+[2026-03-13T15:25:10.137+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO DAGScheduler: Got job 0 (save at NativeMethodAccessorImpl.java:0) with 1 output partitions
+[2026-03-13T15:25:10.138+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO DAGScheduler: Final stage: ResultStage 0 (save at NativeMethodAccessorImpl.java:0)
+[2026-03-13T15:25:10.139+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO DAGScheduler: Parents of final stage: List()
+[2026-03-13T15:25:10.139+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO DAGScheduler: Missing parents: List()
+[2026-03-13T15:25:10.142+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[2] at save at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-03-13T15:25:10.386+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 339.2 KiB, free 434.1 MiB)
+[2026-03-13T15:25:10.446+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 124.0 KiB, free 433.9 MiB)
+[2026-03-13T15:25:10.451+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on eea3ad904adb:44463 (size: 124.0 KiB, free: 434.3 MiB)
+[2026-03-13T15:25:10.458+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1611
+[2026-03-13T15:25:10.484+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 0 (MapPartitionsRDD[2] at save at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+[2026-03-13T15:25:10.485+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO TaskSchedulerImpl: Adding task set 0.0 with 1 tasks resource profile 0
+[2026-03-13T15:25:10.541+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (eea3ad904adb, executor driver, partition 0, PROCESS_LOCAL, 9394 bytes)
+[2026-03-13T15:25:10.564+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO Executor: Running task 0.0 in stage 0.0 (TID 0)
+[2026-03-13T15:25:10.794+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO CodeGenerator: Code generated in 46.417612 ms
+[2026-03-13T15:25:10.835+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO CodeGenerator: Code generated in 25.641961 ms
+[2026-03-13T15:25:10.880+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO CodeGenerator: Code generated in 18.655244 ms
+[2026-03-13T15:25:10.962+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO CodeGenerator: Code generated in 29.642599 ms
+[2026-03-13T15:25:10.981+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO CodeGenerator: Code generated in 7.993597 ms
+[2026-03-13T15:25:10.989+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO CodecConfig: Compression: SNAPPY
+[2026-03-13T15:25:10.993+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:10 INFO CodecConfig: Compression: SNAPPY
+[2026-03-13T15:25:11.026+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:11 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+[2026-03-13T15:25:11.059+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:11 INFO ParquetWriteSupport: Initialized Parquet WriteSupport with Catalyst schema:
+[2026-03-13T15:25:11.060+0000] {spark_submit.py:644} INFO - {
+[2026-03-13T15:25:11.061+0000] {spark_submit.py:644} INFO - "type" : "struct",
+[2026-03-13T15:25:11.062+0000] {spark_submit.py:644} INFO - "fields" : [ {
+[2026-03-13T15:25:11.063+0000] {spark_submit.py:644} INFO - "name" : "id",
+[2026-03-13T15:25:11.063+0000] {spark_submit.py:644} INFO - "type" : "integer",
+[2026-03-13T15:25:11.064+0000] {spark_submit.py:644} INFO - "nullable" : true,
+[2026-03-13T15:25:11.064+0000] {spark_submit.py:644} INFO - "metadata" : {
+[2026-03-13T15:25:11.065+0000] {spark_submit.py:644} INFO - "isSigned" : true,
+[2026-03-13T15:25:11.065+0000] {spark_submit.py:644} INFO - "scale" : 0
+[2026-03-13T15:25:11.065+0000] {spark_submit.py:644} INFO - }
+[2026-03-13T15:25:11.066+0000] {spark_submit.py:644} INFO - }, {
+[2026-03-13T15:25:11.067+0000] {spark_submit.py:644} INFO - "name" : "name",
+[2026-03-13T15:25:11.067+0000] {spark_submit.py:644} INFO - "type" : "string",
+[2026-03-13T15:25:11.068+0000] {spark_submit.py:644} INFO - "nullable" : true,
+[2026-03-13T15:25:11.068+0000] {spark_submit.py:644} INFO - "metadata" : {
+[2026-03-13T15:25:11.069+0000] {spark_submit.py:644} INFO - "__CHAR_VARCHAR_TYPE_STRING" : "varchar(50)",
+[2026-03-13T15:25:11.070+0000] {spark_submit.py:644} INFO - "isSigned" : false,
+[2026-03-13T15:25:11.070+0000] {spark_submit.py:644} INFO - "scale" : 0
+[2026-03-13T15:25:11.071+0000] {spark_submit.py:644} INFO - }
+[2026-03-13T15:25:11.071+0000] {spark_submit.py:644} INFO - }, {
+[2026-03-13T15:25:11.072+0000] {spark_submit.py:644} INFO - "name" : "etl_date",
+[2026-03-13T15:25:11.072+0000] {spark_submit.py:644} INFO - "type" : "string",
+[2026-03-13T15:25:11.073+0000] {spark_submit.py:644} INFO - "nullable" : true,
+[2026-03-13T15:25:11.073+0000] {spark_submit.py:644} INFO - "metadata" : { }
+[2026-03-13T15:25:11.074+0000] {spark_submit.py:644} INFO - } ]
+[2026-03-13T15:25:11.075+0000] {spark_submit.py:644} INFO - }
+[2026-03-13T15:25:11.076+0000] {spark_submit.py:644} INFO - and corresponding Parquet message type:
+[2026-03-13T15:25:11.076+0000] {spark_submit.py:644} INFO - message spark_schema {
+[2026-03-13T15:25:11.077+0000] {spark_submit.py:644} INFO - optional int32 id;
+[2026-03-13T15:25:11.077+0000] {spark_submit.py:644} INFO - optional binary name (STRING);
+[2026-03-13T15:25:11.078+0000] {spark_submit.py:644} INFO - optional binary etl_date (STRING);
+[2026-03-13T15:25:11.078+0000] {spark_submit.py:644} INFO - }
+[2026-03-13T15:25:11.079+0000] {spark_submit.py:644} INFO - 
+[2026-03-13T15:25:11.080+0000] {spark_submit.py:644} INFO - 
+[2026-03-13T15:25:11.210+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:11 INFO CodecPool: Got brand-new compressor [.snappy]
+[2026-03-13T15:25:11.542+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:11 INFO JDBCRDD: closed connection
+[2026-03-13T15:25:11.972+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:11 INFO CodeGenerator: Code generated in 7.485198 ms
+[2026-03-13T15:25:11.995+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:11 INFO CodeGenerator: Code generated in 18.327723 ms
+[2026-03-13T15:25:12.177+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:12 INFO Executor: Finished task 0.0 in stage 0.0 (TID 0). 3557 bytes result sent to driver
+[2026-03-13T15:25:12.197+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:12 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 1667 ms on eea3ad904adb (executor driver) (1/1)
+[2026-03-13T15:25:12.200+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:12 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool
+[2026-03-13T15:25:12.205+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:12 INFO DAGScheduler: ResultStage 0 (save at NativeMethodAccessorImpl.java:0) finished in 2.038 s
+[2026-03-13T15:25:12.208+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:12 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-03-13T15:25:12.209+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:12 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+[2026-03-13T15:25:12.213+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:12 INFO DAGScheduler: Job 0 finished: save at NativeMethodAccessorImpl.java:0, took 2.093388 s
+[2026-03-13T15:25:12.217+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:12 INFO DeltaFileFormatWriter: Start to commit write Job 587e9a5a-2d8a-4b5c-9450-0990e2cf449c.
+[2026-03-13T15:25:12.220+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:12 INFO DeltaFileFormatWriter: Write Job 587e9a5a-2d8a-4b5c-9450-0990e2cf449c committed. Elapsed time: 1 ms.
+[2026-03-13T15:25:12.225+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:12 INFO DeltaFileFormatWriter: Finished processing stats for write job 587e9a5a-2d8a-4b5c-9450-0990e2cf449c.
+[2026-03-13T15:25:13.891+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:13 INFO BlockManagerInfo: Removed broadcast_0_piece0 on eea3ad904adb:44463 in memory (size: 124.0 KiB, free: 434.4 MiB)
+[2026-03-13T15:25:14.344+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:14 INFO CodeGenerator: Code generated in 533.100821 ms
+[2026-03-13T15:25:14.427+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:14 INFO SparkContext: Starting job: $anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128
+[2026-03-13T15:25:14.429+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:14 INFO DAGScheduler: Job 1 finished: $anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128, took 0.000444 s
+[2026-03-13T15:25:14.505+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:14 INFO OptimisticTransaction: [tableId=69fb8346,txnId=626c8ff5] Attempting to commit version 0 with 4 actions with Serializable isolation level
+[2026-03-13T15:25:14.888+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:14 INFO DeltaLog: Creating a new snapshot v0 for commit version 0
+[2026-03-13T15:25:14.889+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:14 INFO DeltaLog: Loading version 0.
+[2026-03-13T15:25:14.907+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:14 INFO DeltaLogFileIndex: Created DeltaLogFileIndex(JSON, numFilesInSegment: 1, totalFileSize: 1373)
+[2026-03-13T15:25:15.056+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO DataSourceStrategy: Pruning directories with:
+[2026-03-13T15:25:15.062+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO FileSourceStrategy: Pushed Filters:
+[2026-03-13T15:25:15.064+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO FileSourceStrategy: Post-Scan Filters: (isnotnull(protocol#256.minReaderVersion) OR isnotnull(metaData#255.id))
+[2026-03-13T15:25:15.193+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO CodeGenerator: Code generated in 78.085085 ms
+[2026-03-13T15:25:15.206+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 203.1 KiB, free 434.2 MiB)
+[2026-03-13T15:25:15.221+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 35.4 KiB, free 434.2 MiB)
+[2026-03-13T15:25:15.222+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on eea3ad904adb:44463 (size: 35.4 KiB, free: 434.4 MiB)
+[2026-03-13T15:25:15.223+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO SparkContext: Created broadcast 1 from toString at String.java:4220
+[2026-03-13T15:25:15.241+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+[2026-03-13T15:25:15.310+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO SparkContext: Starting job: toString at String.java:4220
+[2026-03-13T15:25:15.315+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO DAGScheduler: Got job 2 (toString at String.java:4220) with 1 output partitions
+[2026-03-13T15:25:15.316+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO DAGScheduler: Final stage: ResultStage 1 (toString at String.java:4220)
+[2026-03-13T15:25:15.318+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO DAGScheduler: Parents of final stage: List()
+[2026-03-13T15:25:15.318+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO DAGScheduler: Missing parents: List()
+[2026-03-13T15:25:15.319+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO DAGScheduler: Submitting ResultStage 1 (MapPartitionsRDD[10] at toString at String.java:4220), which has no missing parents
+[2026-03-13T15:25:15.322+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 40.0 KiB, free 434.1 MiB)
+[2026-03-13T15:25:15.325+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 13.7 KiB, free 434.1 MiB)
+[2026-03-13T15:25:15.327+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on eea3ad904adb:44463 (size: 13.7 KiB, free: 434.4 MiB)
+[2026-03-13T15:25:15.328+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO SparkContext: Created broadcast 2 from broadcast at DAGScheduler.scala:1611
+[2026-03-13T15:25:15.329+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 1 (MapPartitionsRDD[10] at toString at String.java:4220) (first 15 tasks are for partitions Vector(0))
+[2026-03-13T15:25:15.329+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO TaskSchedulerImpl: Adding task set 1.0 with 1 tasks resource profile 0
+[2026-03-13T15:25:15.335+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 1) (eea3ad904adb, executor driver, partition 0, PROCESS_LOCAL, 10188 bytes)
+[2026-03-13T15:25:15.337+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO Executor: Running task 0.0 in stage 1.0 (TID 1)
+[2026-03-13T15:25:15.490+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO CodeGenerator: Code generated in 89.897968 ms
+[2026-03-13T15:25:15.494+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO FileScanRDD: Reading File path: s3a://salam/delta_cedvel_1/_delta_log/00000000000000000000.json, range: 0-1373, partition values: [0]
+[2026-03-13T15:25:15.563+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO CodeGenerator: Code generated in 55.418361 ms
+[2026-03-13T15:25:15.809+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO Executor: Finished task 0.0 in stage 1.0 (TID 1). 1995 bytes result sent to driver
+[2026-03-13T15:25:15.812+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 1) in 481 ms on eea3ad904adb (executor driver) (1/1)
+[2026-03-13T15:25:15.813+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO TaskSchedulerImpl: Removed TaskSet 1.0, whose tasks have all completed, from pool
+[2026-03-13T15:25:15.815+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO DAGScheduler: ResultStage 1 (toString at String.java:4220) finished in 0.495 s
+[2026-03-13T15:25:15.816+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO DAGScheduler: Job 2 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-03-13T15:25:15.816+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO TaskSchedulerImpl: Killing all running tasks in stage 1: Stage finished
+[2026-03-13T15:25:15.817+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO DAGScheduler: Job 2 finished: toString at String.java:4220, took 0.504678 s
+[2026-03-13T15:25:15.927+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO CodeGenerator: Code generated in 73.77086 ms
+[2026-03-13T15:25:15.934+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO Snapshot: [tableId=69fb8346-1bc9-4c3d-b037-a87fb9858e7e] Created snapshot Snapshot(path=s3a://salam/delta_cedvel_1/_delta_log, version=0, metadata=Metadata(a03bcd7d-d3fe-4b56-b63d-a6deef16e2e0,null,null,Format(parquet,Map()),{"type":"struct","fields":[{"name":"id","type":"integer","nullable":true,"metadata":{"isSigned":true,"scale":0}},{"name":"name","type":"string","nullable":true,"metadata":{"__CHAR_VARCHAR_TYPE_STRING":"varchar(50)","isSigned":false,"scale":0}},{"name":"etl_date","type":"string","nullable":true,"metadata":{}}]},List(),Map(),Some(1773415510688)), logSegment=LogSegment(s3a://salam/delta_cedvel_1/_delta_log,0,WrappedArray(S3AFileStatus{path=s3a://salam/delta_cedvel_1/_delta_log/00000000000000000000.json; isDirectory=false; length=1373; replication=1; blocksize=33554432; modification_time=1773415514780; access_time=0; owner=***; group=***; permission=rw-rw-rw-; isSymlink=false; hasAcl=false; isEncrypted=true; isErasureCoded=false} isEmptyDirectory=FALSE eTag=f8ead25ec58d6dc054c0fb8dbdf2a384 versionId=null),org.apache.spark.sql.delta.EmptyCheckpointProvider$@44272ca0,1773415514780), checksumOpt=None)
+[2026-03-13T15:25:15.936+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO DeltaLog: Updated snapshot to Snapshot(path=s3a://salam/delta_cedvel_1/_delta_log, version=0, metadata=Metadata(a03bcd7d-d3fe-4b56-b63d-a6deef16e2e0,null,null,Format(parquet,Map()),{"type":"struct","fields":[{"name":"id","type":"integer","nullable":true,"metadata":{"isSigned":true,"scale":0}},{"name":"name","type":"string","nullable":true,"metadata":{"__CHAR_VARCHAR_TYPE_STRING":"varchar(50)","isSigned":false,"scale":0}},{"name":"etl_date","type":"string","nullable":true,"metadata":{}}]},List(),Map(),Some(1773415510688)), logSegment=LogSegment(s3a://salam/delta_cedvel_1/_delta_log,0,WrappedArray(S3AFileStatus{path=s3a://salam/delta_cedvel_1/_delta_log/00000000000000000000.json; isDirectory=false; length=1373; replication=1; blocksize=33554432; modification_time=1773415514780; access_time=0; owner=***; group=***; permission=rw-rw-rw-; isSymlink=false; hasAcl=false; isEncrypted=true; isErasureCoded=false} isEmptyDirectory=FALSE eTag=f8ead25ec58d6dc054c0fb8dbdf2a384 versionId=null),org.apache.spark.sql.delta.EmptyCheckpointProvider$@44272ca0,1773415514780), checksumOpt=None)
+[2026-03-13T15:25:15.949+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO Snapshot: [tableId=a03bcd7d-d3fe-4b56-b63d-a6deef16e2e0] DELTA: Compute snapshot for version: 0
+[2026-03-13T15:25:15.972+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 202.8 KiB, free 433.9 MiB)
+[2026-03-13T15:25:15.990+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 35.4 KiB, free 433.9 MiB)
+[2026-03-13T15:25:15.991+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on eea3ad904adb:44463 (size: 35.4 KiB, free: 434.3 MiB)
+[2026-03-13T15:25:15.992+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:15 INFO SparkContext: Created broadcast 3 from $anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128
+[2026-03-13T15:25:16.924+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:16 INFO DataSourceStrategy: Pruning directories with:
+[2026-03-13T15:25:16.926+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:16 INFO FileSourceStrategy: Pushed Filters:
+[2026-03-13T15:25:16.928+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:16 INFO FileSourceStrategy: Post-Scan Filters:
+[2026-03-13T15:25:17.044+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[2026-03-13T15:25:17.235+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO BlockManagerInfo: Removed broadcast_2_piece0 on eea3ad904adb:44463 in memory (size: 13.7 KiB, free: 434.3 MiB)
+[2026-03-13T15:25:17.244+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO BlockManagerInfo: Removed broadcast_1_piece0 on eea3ad904adb:44463 in memory (size: 35.4 KiB, free: 434.4 MiB)
+[2026-03-13T15:25:17.309+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO CodeGenerator: Code generated in 90.521091 ms
+[2026-03-13T15:25:17.313+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 203.1 KiB, free 434.0 MiB)
+[2026-03-13T15:25:17.332+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 35.4 KiB, free 433.9 MiB)
+[2026-03-13T15:25:17.334+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on eea3ad904adb:44463 (size: 35.4 KiB, free: 434.3 MiB)
+[2026-03-13T15:25:17.336+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO SparkContext: Created broadcast 4 from $anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128
+[2026-03-13T15:25:17.338+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+[2026-03-13T15:25:17.397+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO DAGScheduler: Registering RDD 14 ($anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128) as input to shuffle 0
+[2026-03-13T15:25:17.404+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO DAGScheduler: Got map stage job 3 ($anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128) with 1 output partitions
+[2026-03-13T15:25:17.405+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO DAGScheduler: Final stage: ShuffleMapStage 2 ($anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128)
+[2026-03-13T15:25:17.408+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO DAGScheduler: Parents of final stage: List()
+[2026-03-13T15:25:17.415+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO DAGScheduler: Missing parents: List()
+[2026-03-13T15:25:17.416+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO DAGScheduler: Submitting ShuffleMapStage 2 (MapPartitionsRDD[14] at $anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128), which has no missing parents
+[2026-03-13T15:25:17.422+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 105.6 KiB, free 433.8 MiB)
+[2026-03-13T15:25:17.425+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 32.5 KiB, free 433.8 MiB)
+[2026-03-13T15:25:17.426+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on eea3ad904adb:44463 (size: 32.5 KiB, free: 434.3 MiB)
+[2026-03-13T15:25:17.427+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO SparkContext: Created broadcast 5 from broadcast at DAGScheduler.scala:1611
+[2026-03-13T15:25:17.430+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 2 (MapPartitionsRDD[14] at $anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128) (first 15 tasks are for partitions Vector(0))
+[2026-03-13T15:25:17.432+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO TaskSchedulerImpl: Adding task set 2.0 with 1 tasks resource profile 0
+[2026-03-13T15:25:17.434+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO TaskSetManager: Starting task 0.0 in stage 2.0 (TID 2) (eea3ad904adb, executor driver, partition 0, PROCESS_LOCAL, 10177 bytes)
+[2026-03-13T15:25:17.436+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO Executor: Running task 0.0 in stage 2.0 (TID 2)
+[2026-03-13T15:25:17.566+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO CodeGenerator: Code generated in 83.655879 ms
+[2026-03-13T15:25:17.585+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO CodeGenerator: Code generated in 13.115149 ms
+[2026-03-13T15:25:17.603+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO FileScanRDD: Reading File path: s3a://salam/delta_cedvel_1/_delta_log/00000000000000000000.json, range: 0-1373, partition values: [0]
+[2026-03-13T15:25:17.676+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO CodeGenerator: Code generated in 53.280819 ms
+[2026-03-13T15:25:17.781+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO Executor: Finished task 0.0 in stage 2.0 (TID 2). 1879 bytes result sent to driver
+[2026-03-13T15:25:17.786+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 2) in 354 ms on eea3ad904adb (executor driver) (1/1)
+[2026-03-13T15:25:17.787+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO TaskSchedulerImpl: Removed TaskSet 2.0, whose tasks have all completed, from pool
+[2026-03-13T15:25:17.790+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO DAGScheduler: ShuffleMapStage 2 ($anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128) finished in 0.379 s
+[2026-03-13T15:25:17.791+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO DAGScheduler: looking for newly runnable stages
+[2026-03-13T15:25:17.792+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO DAGScheduler: running: Set()
+[2026-03-13T15:25:17.793+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO DAGScheduler: waiting: Set()
+[2026-03-13T15:25:17.794+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:17 INFO DAGScheduler: failed: Set()
+[2026-03-13T15:25:18.103+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:18 INFO BlockManagerInfo: Removed broadcast_5_piece0 on eea3ad904adb:44463 in memory (size: 32.5 KiB, free: 434.3 MiB)
+[2026-03-13T15:25:18.301+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:18 INFO CodeGenerator: Generated method too long to be JIT compiled: org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage3.serializefromobject_doConsume_0$ is 24899 bytes
+[2026-03-13T15:25:18.303+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:18 INFO CodeGenerator: Code generated in 337.801174 ms
+[2026-03-13T15:25:18.520+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:18 INFO CodeGenerator: Code generated in 183.000152 ms
+[2026-03-13T15:25:18.931+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:18 INFO CodeGenerator: Code generated in 76.303353 ms
+[2026-03-13T15:25:18.949+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:18 INFO DAGScheduler: Registering RDD 24 ($anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128) as input to shuffle 1
+[2026-03-13T15:25:18.951+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:18 INFO DAGScheduler: Got map stage job 4 ($anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128) with 50 output partitions
+[2026-03-13T15:25:18.959+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:18 INFO DAGScheduler: Final stage: ShuffleMapStage 4 ($anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128)
+[2026-03-13T15:25:18.960+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:18 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 3)
+[2026-03-13T15:25:18.961+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:18 INFO DAGScheduler: Missing parents: List()
+[2026-03-13T15:25:18.961+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:18 INFO DAGScheduler: Submitting ShuffleMapStage 4 (MapPartitionsRDD[24] at $anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128), which has no missing parents
+[2026-03-13T15:25:18.997+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:18 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 600.7 KiB, free 433.3 MiB)
+[2026-03-13T15:25:19.000+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 138.0 KiB, free 433.2 MiB)
+[2026-03-13T15:25:19.001+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on eea3ad904adb:44463 (size: 138.0 KiB, free: 434.2 MiB)
+[2026-03-13T15:25:19.002+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO SparkContext: Created broadcast 6 from broadcast at DAGScheduler.scala:1611
+[2026-03-13T15:25:19.003+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO DAGScheduler: Submitting 50 missing tasks from ShuffleMapStage 4 (MapPartitionsRDD[24] at $anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+[2026-03-13T15:25:19.004+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO TaskSchedulerImpl: Adding task set 4.0 with 50 tasks resource profile 0
+[2026-03-13T15:25:19.011+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO TaskSetManager: Starting task 30.0 in stage 4.0 (TID 3) (eea3ad904adb, executor driver, partition 30, NODE_LOCAL, 9537 bytes)
+[2026-03-13T15:25:19.012+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO TaskSetManager: Starting task 42.0 in stage 4.0 (TID 4) (eea3ad904adb, executor driver, partition 42, NODE_LOCAL, 9537 bytes)
+[2026-03-13T15:25:19.013+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO TaskSetManager: Starting task 0.0 in stage 4.0 (TID 5) (eea3ad904adb, executor driver, partition 0, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:19.014+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO TaskSetManager: Starting task 1.0 in stage 4.0 (TID 6) (eea3ad904adb, executor driver, partition 1, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:19.015+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO TaskSetManager: Starting task 2.0 in stage 4.0 (TID 7) (eea3ad904adb, executor driver, partition 2, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:19.015+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO TaskSetManager: Starting task 3.0 in stage 4.0 (TID 8) (eea3ad904adb, executor driver, partition 3, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:19.016+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO TaskSetManager: Starting task 4.0 in stage 4.0 (TID 9) (eea3ad904adb, executor driver, partition 4, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:19.017+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO TaskSetManager: Starting task 5.0 in stage 4.0 (TID 10) (eea3ad904adb, executor driver, partition 5, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:19.018+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO Executor: Running task 30.0 in stage 4.0 (TID 3)
+[2026-03-13T15:25:19.027+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO Executor: Running task 42.0 in stage 4.0 (TID 4)
+[2026-03-13T15:25:19.028+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO Executor: Running task 0.0 in stage 4.0 (TID 5)
+[2026-03-13T15:25:19.028+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO Executor: Running task 1.0 in stage 4.0 (TID 6)
+[2026-03-13T15:25:19.029+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO Executor: Running task 2.0 in stage 4.0 (TID 7)
+[2026-03-13T15:25:19.029+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO Executor: Running task 3.0 in stage 4.0 (TID 8)
+[2026-03-13T15:25:19.029+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO Executor: Running task 4.0 in stage 4.0 (TID 9)
+[2026-03-13T15:25:19.030+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO Executor: Running task 5.0 in stage 4.0 (TID 10)
+[2026-03-13T15:25:19.186+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:19.188+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:19.189+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:19.190+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:19.192+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:19.193+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO ShuffleBlockFetcherIterator: Getting 1 (868.0 B) non-empty blocks including 1 (868.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:19.194+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:19.195+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO ShuffleBlockFetcherIterator: Getting 1 (334.0 B) non-empty blocks including 1 (334.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:19.196+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 15 ms
+[2026-03-13T15:25:19.197+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 15 ms
+[2026-03-13T15:25:19.197+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 15 ms
+[2026-03-13T15:25:19.197+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 15 ms
+[2026-03-13T15:25:19.198+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 15 ms
+[2026-03-13T15:25:19.201+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 15 ms
+[2026-03-13T15:25:19.202+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 15 ms
+[2026-03-13T15:25:19.202+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 16 ms
+[2026-03-13T15:25:19.254+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO CodeGenerator: Code generated in 59.088173 ms
+[2026-03-13T15:25:19.280+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO CodeGenerator: Code generated in 14.042038 ms
+[2026-03-13T15:25:19.298+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO CodeGenerator: Code generated in 5.097994 ms
+[2026-03-13T15:25:19.489+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO CodeGenerator: Code generated in 102.079884 ms
+[2026-03-13T15:25:19.799+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO CodeGenerator: Generated method too long to be JIT compiled: org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage3.serializefromobject_doConsume_0$ is 24899 bytes
+[2026-03-13T15:25:19.801+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO CodeGenerator: Code generated in 286.368003 ms
+[2026-03-13T15:25:19.812+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO MemoryStore: Block rdd_21_0 stored as values in memory (estimated size 46.0 B, free 433.2 MiB)
+[2026-03-13T15:25:19.814+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO MemoryStore: Block rdd_21_3 stored as values in memory (estimated size 46.0 B, free 433.2 MiB)
+[2026-03-13T15:25:19.815+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO MemoryStore: Block rdd_21_5 stored as values in memory (estimated size 46.0 B, free 433.2 MiB)
+[2026-03-13T15:25:19.817+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO MemoryStore: Block rdd_21_2 stored as values in memory (estimated size 46.0 B, free 433.2 MiB)
+[2026-03-13T15:25:19.821+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO MemoryStore: Block rdd_21_4 stored as values in memory (estimated size 46.0 B, free 433.2 MiB)
+[2026-03-13T15:25:19.823+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO MemoryStore: Block rdd_21_1 stored as values in memory (estimated size 46.0 B, free 433.2 MiB)
+[2026-03-13T15:25:19.825+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO BlockManagerInfo: Added rdd_21_0 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:19.826+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO BlockManagerInfo: Added rdd_21_1 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:19.827+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO MemoryStore: Block rdd_21_30 stored as values in memory (estimated size 432.0 B, free 433.2 MiB)
+[2026-03-13T15:25:19.829+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO MemoryStore: Block rdd_21_42 stored as values in memory (estimated size 548.0 B, free 433.2 MiB)
+[2026-03-13T15:25:19.830+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO BlockManagerInfo: Added rdd_21_3 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:19.831+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO BlockManagerInfo: Added rdd_21_4 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:19.832+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO BlockManagerInfo: Added rdd_21_2 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:19.833+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO BlockManagerInfo: Added rdd_21_5 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:19.834+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO BlockManagerInfo: Added rdd_21_42 in memory on eea3ad904adb:44463 (size: 548.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:19.835+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO BlockManagerInfo: Added rdd_21_30 in memory on eea3ad904adb:44463 (size: 432.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:19.877+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO CodeGenerator: Code generated in 54.348568 ms
+[2026-03-13T15:25:19.902+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO CodeGenerator: Code generated in 5.318425 ms
+[2026-03-13T15:25:19.936+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO CodeGenerator: Code generated in 10.672014 ms
+[2026-03-13T15:25:19.944+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO CodeGenerator: Code generated in 4.797992 ms
+[2026-03-13T15:25:19.979+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:19 INFO CodeGenerator: Code generated in 22.066075 ms
+[2026-03-13T15:25:20.005+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO CodeGenerator: Code generated in 10.160504 ms
+[2026-03-13T15:25:20.022+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO CodeGenerator: Code generated in 5.422298 ms
+[2026-03-13T15:25:20.032+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO CodeGenerator: Code generated in 6.898114 ms
+[2026-03-13T15:25:20.042+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 42.0 in stage 4.0 (TID 4). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.044+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 6.0 in stage 4.0 (TID 11) (eea3ad904adb, executor driver, partition 6, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.049+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 0.0 in stage 4.0 (TID 5). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.053+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 6.0 in stage 4.0 (TID 11)
+[2026-03-13T15:25:20.055+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 7.0 in stage 4.0 (TID 12) (eea3ad904adb, executor driver, partition 7, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.056+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 7.0 in stage 4.0 (TID 12)
+[2026-03-13T15:25:20.057+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 2.0 in stage 4.0 (TID 7). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.058+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 42.0 in stage 4.0 (TID 4) in 1038 ms on eea3ad904adb (executor driver) (1/50)
+[2026-03-13T15:25:20.059+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 1.0 in stage 4.0 (TID 6). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.061+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 8.0 in stage 4.0 (TID 13) (eea3ad904adb, executor driver, partition 8, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.069+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 30.0 in stage 4.0 (TID 3). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.079+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 2.0 in stage 4.0 (TID 7) in 1040 ms on eea3ad904adb (executor driver) (2/50)
+[2026-03-13T15:25:20.083+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 0.0 in stage 4.0 (TID 5) in 1042 ms on eea3ad904adb (executor driver) (3/50)
+[2026-03-13T15:25:20.085+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 4.0 in stage 4.0 (TID 9). 5389 bytes result sent to driver
+[2026-03-13T15:25:20.091+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 8.0 in stage 4.0 (TID 13)
+[2026-03-13T15:25:20.092+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 9.0 in stage 4.0 (TID 14) (eea3ad904adb, executor driver, partition 9, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.093+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 9.0 in stage 4.0 (TID 14)
+[2026-03-13T15:25:20.097+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 5.0 in stage 4.0 (TID 10). 5389 bytes result sent to driver
+[2026-03-13T15:25:20.099+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 10.0 in stage 4.0 (TID 15) (eea3ad904adb, executor driver, partition 10, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.104+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 3.0 in stage 4.0 (TID 8). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.105+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 1.0 in stage 4.0 (TID 6) in 1050 ms on eea3ad904adb (executor driver) (4/50)
+[2026-03-13T15:25:20.105+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 10.0 in stage 4.0 (TID 15)
+[2026-03-13T15:25:20.105+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 11.0 in stage 4.0 (TID 16) (eea3ad904adb, executor driver, partition 11, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.106+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 11.0 in stage 4.0 (TID 16)
+[2026-03-13T15:25:20.110+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 12.0 in stage 4.0 (TID 17) (eea3ad904adb, executor driver, partition 12, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.111+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 12.0 in stage 4.0 (TID 17)
+[2026-03-13T15:25:20.118+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 30.0 in stage 4.0 (TID 3) in 1062 ms on eea3ad904adb (executor driver) (5/50)
+[2026-03-13T15:25:20.119+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.123+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:20.124+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 13.0 in stage 4.0 (TID 18) (eea3ad904adb, executor driver, partition 13, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.125+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.127+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 3 ms
+[2026-03-13T15:25:20.131+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 4.0 in stage 4.0 (TID 9) in 1069 ms on eea3ad904adb (executor driver) (6/50)
+[2026-03-13T15:25:20.139+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 5.0 in stage 4.0 (TID 10) in 1072 ms on eea3ad904adb (executor driver) (7/50)
+[2026-03-13T15:25:20.140+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 13.0 in stage 4.0 (TID 18)
+[2026-03-13T15:25:20.141+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 3.0 in stage 4.0 (TID 8) in 1074 ms on eea3ad904adb (executor driver) (8/50)
+[2026-03-13T15:25:20.142+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.147+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:20.148+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.149+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.150+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:20.150+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 5 ms
+[2026-03-13T15:25:20.151+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.152+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:20.153+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.159+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:20.160+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.161+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:20.183+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_6 stored as values in memory (estimated size 46.0 B, free 432.8 MiB)
+[2026-03-13T15:25:20.185+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_6 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.191+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_9 stored as values in memory (estimated size 46.0 B, free 432.8 MiB)
+[2026-03-13T15:25:20.192+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_9 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.193+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_7 stored as values in memory (estimated size 46.0 B, free 432.9 MiB)
+[2026-03-13T15:25:20.219+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_7 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.222+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_11 stored as values in memory (estimated size 46.0 B, free 433.0 MiB)
+[2026-03-13T15:25:20.239+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_11 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.243+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_12 stored as values in memory (estimated size 46.0 B, free 433.0 MiB)
+[2026-03-13T15:25:20.247+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_12 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.248+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_10 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:20.256+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_10 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.262+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 9.0 in stage 4.0 (TID 14). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.268+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_8 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:20.273+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 14.0 in stage 4.0 (TID 19) (eea3ad904adb, executor driver, partition 14, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.279+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_8 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.291+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 9.0 in stage 4.0 (TID 14) in 214 ms on eea3ad904adb (executor driver) (9/50)
+[2026-03-13T15:25:20.292+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 14.0 in stage 4.0 (TID 19)
+[2026-03-13T15:25:20.306+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_13 stored as values in memory (estimated size 46.0 B, free 433.2 MiB)
+[2026-03-13T15:25:20.310+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_13 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.322+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 7.0 in stage 4.0 (TID 12). 5389 bytes result sent to driver
+[2026-03-13T15:25:20.329+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 15.0 in stage 4.0 (TID 20) (eea3ad904adb, executor driver, partition 15, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.339+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 15.0 in stage 4.0 (TID 20)
+[2026-03-13T15:25:20.341+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 7.0 in stage 4.0 (TID 12) in 294 ms on eea3ad904adb (executor driver) (10/50)
+[2026-03-13T15:25:20.347+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 11.0 in stage 4.0 (TID 16). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.348+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 16.0 in stage 4.0 (TID 21) (eea3ad904adb, executor driver, partition 16, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.353+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 6.0 in stage 4.0 (TID 11). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.355+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 10.0 in stage 4.0 (TID 15). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.356+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 8.0 in stage 4.0 (TID 13). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.357+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 17.0 in stage 4.0 (TID 22) (eea3ad904adb, executor driver, partition 17, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.359+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 18.0 in stage 4.0 (TID 23) (eea3ad904adb, executor driver, partition 18, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.363+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 12.0 in stage 4.0 (TID 17). 5389 bytes result sent to driver
+[2026-03-13T15:25:20.364+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 17.0 in stage 4.0 (TID 22)
+[2026-03-13T15:25:20.365+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.366+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 18.0 in stage 4.0 (TID 23)
+[2026-03-13T15:25:20.375+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 16.0 in stage 4.0 (TID 21)
+[2026-03-13T15:25:20.376+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 19.0 in stage 4.0 (TID 24) (eea3ad904adb, executor driver, partition 19, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.377+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 11.0 in stage 4.0 (TID 16) in 301 ms on eea3ad904adb (executor driver) (11/50)
+[2026-03-13T15:25:20.378+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 8.0 in stage 4.0 (TID 13) in 319 ms on eea3ad904adb (executor driver) (12/50)
+[2026-03-13T15:25:20.378+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 10.0 in stage 4.0 (TID 15) in 309 ms on eea3ad904adb (executor driver) (13/50)
+[2026-03-13T15:25:20.381+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 14 ms
+[2026-03-13T15:25:20.383+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 6.0 in stage 4.0 (TID 11) in 332 ms on eea3ad904adb (executor driver) (14/50)
+[2026-03-13T15:25:20.386+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 19.0 in stage 4.0 (TID 24)
+[2026-03-13T15:25:20.392+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.393+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:20.394+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 20.0 in stage 4.0 (TID 25) (eea3ad904adb, executor driver, partition 20, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.395+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 12.0 in stage 4.0 (TID 17) in 319 ms on eea3ad904adb (executor driver) (15/50)
+[2026-03-13T15:25:20.399+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.400+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 20.0 in stage 4.0 (TID 25)
+[2026-03-13T15:25:20.401+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:20.433+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 13.0 in stage 4.0 (TID 18). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.443+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 21.0 in stage 4.0 (TID 26) (eea3ad904adb, executor driver, partition 21, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.444+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 13.0 in stage 4.0 (TID 18) in 355 ms on eea3ad904adb (executor driver) (16/50)
+[2026-03-13T15:25:20.446+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.447+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.464+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-03-13T15:25:20.465+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:20.468+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 21.0 in stage 4.0 (TID 26)
+[2026-03-13T15:25:20.473+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.474+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-03-13T15:25:20.478+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.480+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:20.511+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_14 stored as values in memory (estimated size 46.0 B, free 432.8 MiB)
+[2026-03-13T15:25:20.514+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_14 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.523+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.524+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-03-13T15:25:20.535+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_15 stored as values in memory (estimated size 46.0 B, free 432.8 MiB)
+[2026-03-13T15:25:20.536+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_15 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.611+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 14.0 in stage 4.0 (TID 19). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.616+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 22.0 in stage 4.0 (TID 27) (eea3ad904adb, executor driver, partition 22, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.623+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 14.0 in stage 4.0 (TID 19) in 352 ms on eea3ad904adb (executor driver) (17/50)
+[2026-03-13T15:25:20.624+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 22.0 in stage 4.0 (TID 27)
+[2026-03-13T15:25:20.657+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 15.0 in stage 4.0 (TID 20). 5303 bytes result sent to driver
+[2026-03-13T15:25:20.659+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 23.0 in stage 4.0 (TID 28) (eea3ad904adb, executor driver, partition 23, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.661+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 15.0 in stage 4.0 (TID 20) in 332 ms on eea3ad904adb (executor driver) (18/50)
+[2026-03-13T15:25:20.667+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 23.0 in stage 4.0 (TID 28)
+[2026-03-13T15:25:20.701+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_16 stored as values in memory (estimated size 46.0 B, free 432.9 MiB)
+[2026-03-13T15:25:20.702+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_16 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.736+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_21 stored as values in memory (estimated size 46.0 B, free 433.0 MiB)
+[2026-03-13T15:25:20.738+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_17 stored as values in memory (estimated size 46.0 B, free 433.0 MiB)
+[2026-03-13T15:25:20.742+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_21 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.745+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_18 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:20.747+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_19 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:20.749+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_17 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.753+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_18 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.754+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_19 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.762+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.764+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 2 ms
+[2026-03-13T15:25:20.784+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_20 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:20.786+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_20 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.786+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.788+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:20.823+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 17.0 in stage 4.0 (TID 22). 5389 bytes result sent to driver
+[2026-03-13T15:25:20.831+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 24.0 in stage 4.0 (TID 29) (eea3ad904adb, executor driver, partition 24, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.832+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 17.0 in stage 4.0 (TID 22) in 471 ms on eea3ad904adb (executor driver) (19/50)
+[2026-03-13T15:25:20.833+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 24.0 in stage 4.0 (TID 29)
+[2026-03-13T15:25:20.847+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 16.0 in stage 4.0 (TID 21). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.848+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 18.0 in stage 4.0 (TID 23). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.853+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 25.0 in stage 4.0 (TID 30) (eea3ad904adb, executor driver, partition 25, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.862+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 20.0 in stage 4.0 (TID 25). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.867+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 19.0 in stage 4.0 (TID 24). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.868+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 21.0 in stage 4.0 (TID 26). 5389 bytes result sent to driver
+[2026-03-13T15:25:20.869+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 25.0 in stage 4.0 (TID 30)
+[2026-03-13T15:25:20.875+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 26.0 in stage 4.0 (TID 31) (eea3ad904adb, executor driver, partition 26, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.881+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 26.0 in stage 4.0 (TID 31)
+[2026-03-13T15:25:20.883+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 27.0 in stage 4.0 (TID 32) (eea3ad904adb, executor driver, partition 27, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.886+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 27.0 in stage 4.0 (TID 32)
+[2026-03-13T15:25:20.891+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 28.0 in stage 4.0 (TID 33) (eea3ad904adb, executor driver, partition 28, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.892+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 29.0 in stage 4.0 (TID 34) (eea3ad904adb, executor driver, partition 29, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.894+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 16.0 in stage 4.0 (TID 21) in 525 ms on eea3ad904adb (executor driver) (20/50)
+[2026-03-13T15:25:20.900+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 28.0 in stage 4.0 (TID 33)
+[2026-03-13T15:25:20.900+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.902+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-03-13T15:25:20.903+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 19.0 in stage 4.0 (TID 24) in 503 ms on eea3ad904adb (executor driver) (21/50)
+[2026-03-13T15:25:20.912+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 20.0 in stage 4.0 (TID 25) in 494 ms on eea3ad904adb (executor driver) (22/50)
+[2026-03-13T15:25:20.914+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 18.0 in stage 4.0 (TID 23) in 527 ms on eea3ad904adb (executor driver) (23/50)
+[2026-03-13T15:25:20.917+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 29.0 in stage 4.0 (TID 34)
+[2026-03-13T15:25:20.919+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 21.0 in stage 4.0 (TID 26) in 456 ms on eea3ad904adb (executor driver) (24/50)
+[2026-03-13T15:25:20.923+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_23 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:20.926+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_22 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:20.931+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_23 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.932+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_22 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.933+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.934+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.935+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:20.939+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:20.943+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.945+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 3 ms
+[2026-03-13T15:25:20.951+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.955+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-03-13T15:25:20.959+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:20.962+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 6 ms
+[2026-03-13T15:25:20.963+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_24 stored as values in memory (estimated size 46.0 B, free 432.9 MiB)
+[2026-03-13T15:25:20.964+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_24 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:20.975+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 22.0 in stage 4.0 (TID 27). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.978+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 31.0 in stage 4.0 (TID 35) (eea3ad904adb, executor driver, partition 31, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.980+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Finished task 22.0 in stage 4.0 (TID 27) in 356 ms on eea3ad904adb (executor driver) (25/50)
+[2026-03-13T15:25:20.981+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 31.0 in stage 4.0 (TID 35)
+[2026-03-13T15:25:20.982+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Finished task 23.0 in stage 4.0 (TID 28). 5346 bytes result sent to driver
+[2026-03-13T15:25:20.987+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO TaskSetManager: Starting task 32.0 in stage 4.0 (TID 36) (eea3ad904adb, executor driver, partition 32, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:20.988+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO Executor: Running task 32.0 in stage 4.0 (TID 36)
+[2026-03-13T15:25:20.995+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO MemoryStore: Block rdd_21_25 stored as values in memory (estimated size 46.0 B, free 433.0 MiB)
+[2026-03-13T15:25:21.000+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:20 INFO BlockManagerInfo: Added rdd_21_25 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.002+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 23.0 in stage 4.0 (TID 28) in 338 ms on eea3ad904adb (executor driver) (26/50)
+[2026-03-13T15:25:21.006+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 24.0 in stage 4.0 (TID 29). 5303 bytes result sent to driver
+[2026-03-13T15:25:21.008+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Starting task 33.0 in stage 4.0 (TID 37) (eea3ad904adb, executor driver, partition 33, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:21.012+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Running task 33.0 in stage 4.0 (TID 37)
+[2026-03-13T15:25:21.013+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 24.0 in stage 4.0 (TID 29) in 181 ms on eea3ad904adb (executor driver) (27/50)
+[2026-03-13T15:25:21.022+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_26 stored as values in memory (estimated size 46.0 B, free 433.0 MiB)
+[2026-03-13T15:25:21.024+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_26 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.031+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.035+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:21.037+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_29 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:21.038+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_29 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.049+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_28 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:21.052+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_28 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.064+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.066+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:21.070+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.075+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_27 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:21.076+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 12 ms
+[2026-03-13T15:25:21.077+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_27 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.094+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 25.0 in stage 4.0 (TID 30). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.099+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 29.0 in stage 4.0 (TID 34). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.100+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Starting task 34.0 in stage 4.0 (TID 38) (eea3ad904adb, executor driver, partition 34, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:21.101+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Running task 34.0 in stage 4.0 (TID 38)
+[2026-03-13T15:25:21.102+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Starting task 35.0 in stage 4.0 (TID 39) (eea3ad904adb, executor driver, partition 35, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:21.107+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 25.0 in stage 4.0 (TID 30) in 249 ms on eea3ad904adb (executor driver) (28/50)
+[2026-03-13T15:25:21.108+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Running task 35.0 in stage 4.0 (TID 39)
+[2026-03-13T15:25:21.111+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 29.0 in stage 4.0 (TID 34) in 245 ms on eea3ad904adb (executor driver) (29/50)
+[2026-03-13T15:25:21.124+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 26.0 in stage 4.0 (TID 31). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.126+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 26.0 in stage 4.0 (TID 31) in 267 ms on eea3ad904adb (executor driver) (30/50)
+[2026-03-13T15:25:21.127+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Starting task 36.0 in stage 4.0 (TID 40) (eea3ad904adb, executor driver, partition 36, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:21.132+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.133+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Running task 36.0 in stage 4.0 (TID 40)
+[2026-03-13T15:25:21.134+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 2 ms
+[2026-03-13T15:25:21.138+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_32 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:21.140+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_32 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.147+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_31 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:21.159+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.160+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-03-13T15:25:21.162+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_31 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.163+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 27.0 in stage 4.0 (TID 32). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.164+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Starting task 37.0 in stage 4.0 (TID 41) (eea3ad904adb, executor driver, partition 37, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:21.167+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 27.0 in stage 4.0 (TID 32) in 282 ms on eea3ad904adb (executor driver) (31/50)
+[2026-03-13T15:25:21.168+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Running task 37.0 in stage 4.0 (TID 41)
+[2026-03-13T15:25:21.175+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 28.0 in stage 4.0 (TID 33). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.177+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Starting task 38.0 in stage 4.0 (TID 42) (eea3ad904adb, executor driver, partition 38, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:21.178+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 28.0 in stage 4.0 (TID 33) in 287 ms on eea3ad904adb (executor driver) (32/50)
+[2026-03-13T15:25:21.183+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_33 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:21.184+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_33 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.185+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Running task 38.0 in stage 4.0 (TID 42)
+[2026-03-13T15:25:21.186+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.186+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:21.188+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.191+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-03-13T15:25:21.202+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.205+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 31.0 in stage 4.0 (TID 35). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.216+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 32.0 in stage 4.0 (TID 36). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.217+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_34 stored as values in memory (estimated size 46.0 B, free 433.0 MiB)
+[2026-03-13T15:25:21.219+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 4 ms
+[2026-03-13T15:25:21.221+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Starting task 39.0 in stage 4.0 (TID 43) (eea3ad904adb, executor driver, partition 39, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:21.223+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Starting task 40.0 in stage 4.0 (TID 44) (eea3ad904adb, executor driver, partition 40, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:21.224+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Running task 39.0 in stage 4.0 (TID 43)
+[2026-03-13T15:25:21.231+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 31.0 in stage 4.0 (TID 35) in 240 ms on eea3ad904adb (executor driver) (33/50)
+[2026-03-13T15:25:21.232+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_34 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.233+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 32.0 in stage 4.0 (TID 36) in 231 ms on eea3ad904adb (executor driver) (34/50)
+[2026-03-13T15:25:21.234+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Running task 40.0 in stage 4.0 (TID 44)
+[2026-03-13T15:25:21.235+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 33.0 in stage 4.0 (TID 37). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.236+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Starting task 41.0 in stage 4.0 (TID 45) (eea3ad904adb, executor driver, partition 41, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:21.237+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Running task 41.0 in stage 4.0 (TID 45)
+[2026-03-13T15:25:21.241+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 33.0 in stage 4.0 (TID 37) in 224 ms on eea3ad904adb (executor driver) (35/50)
+[2026-03-13T15:25:21.255+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_35 stored as values in memory (estimated size 46.0 B, free 433.0 MiB)
+[2026-03-13T15:25:21.256+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.259+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-03-13T15:25:21.263+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_35 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.267+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_36 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:21.274+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_36 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.275+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_37 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:21.276+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_37 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.281+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 34.0 in stage 4.0 (TID 38). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.285+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Starting task 43.0 in stage 4.0 (TID 46) (eea3ad904adb, executor driver, partition 43, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:21.291+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 34.0 in stage 4.0 (TID 38) in 193 ms on eea3ad904adb (executor driver) (36/50)
+[2026-03-13T15:25:21.292+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Running task 43.0 in stage 4.0 (TID 46)
+[2026-03-13T15:25:21.293+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.294+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 13 ms
+[2026-03-13T15:25:21.315+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.319+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-03-13T15:25:21.326+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_38 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:21.327+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_38 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.329+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.331+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 36.0 in stage 4.0 (TID 40). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.332+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:21.334+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Starting task 44.0 in stage 4.0 (TID 47) (eea3ad904adb, executor driver, partition 44, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:21.339+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Running task 44.0 in stage 4.0 (TID 47)
+[2026-03-13T15:25:21.340+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 37.0 in stage 4.0 (TID 41). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.341+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 36.0 in stage 4.0 (TID 40) in 199 ms on eea3ad904adb (executor driver) (37/50)
+[2026-03-13T15:25:21.342+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_39 stored as values in memory (estimated size 46.0 B, free 433.0 MiB)
+[2026-03-13T15:25:21.342+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_39 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.343+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Starting task 45.0 in stage 4.0 (TID 48) (eea3ad904adb, executor driver, partition 45, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:21.347+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 37.0 in stage 4.0 (TID 41) in 200 ms on eea3ad904adb (executor driver) (38/50)
+[2026-03-13T15:25:21.348+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Running task 45.0 in stage 4.0 (TID 48)
+[2026-03-13T15:25:21.360+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 35.0 in stage 4.0 (TID 39). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.369+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Starting task 46.0 in stage 4.0 (TID 49) (eea3ad904adb, executor driver, partition 46, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:21.375+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Running task 46.0 in stage 4.0 (TID 49)
+[2026-03-13T15:25:21.377+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 35.0 in stage 4.0 (TID 39) in 275 ms on eea3ad904adb (executor driver) (39/50)
+[2026-03-13T15:25:21.379+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.385+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 7 ms
+[2026-03-13T15:25:21.387+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 38.0 in stage 4.0 (TID 42). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.389+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.399+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 2 ms
+[2026-03-13T15:25:21.400+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_43 stored as values in memory (estimated size 46.0 B, free 433.0 MiB)
+[2026-03-13T15:25:21.401+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_43 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.407+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Starting task 47.0 in stage 4.0 (TID 50) (eea3ad904adb, executor driver, partition 47, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:21.411+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 38.0 in stage 4.0 (TID 42) in 251 ms on eea3ad904adb (executor driver) (40/50)
+[2026-03-13T15:25:21.412+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Running task 47.0 in stage 4.0 (TID 50)
+[2026-03-13T15:25:21.413+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_40 stored as values in memory (estimated size 46.0 B, free 433.0 MiB)
+[2026-03-13T15:25:21.416+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_40 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.421+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 39.0 in stage 4.0 (TID 43). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.424+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Starting task 48.0 in stage 4.0 (TID 51) (eea3ad904adb, executor driver, partition 48, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:21.435+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Running task 48.0 in stage 4.0 (TID 51)
+[2026-03-13T15:25:21.436+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 39.0 in stage 4.0 (TID 43) in 220 ms on eea3ad904adb (executor driver) (41/50)
+[2026-03-13T15:25:21.438+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_41 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:21.440+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.449+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:21.452+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_41 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.467+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.468+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:21.472+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 43.0 in stage 4.0 (TID 46). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.479+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Starting task 49.0 in stage 4.0 (TID 52) (eea3ad904adb, executor driver, partition 49, PROCESS_LOCAL, 9537 bytes)
+[2026-03-13T15:25:21.480+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.482+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:21.484+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Running task 49.0 in stage 4.0 (TID 52)
+[2026-03-13T15:25:21.485+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 43.0 in stage 4.0 (TID 46) in 196 ms on eea3ad904adb (executor driver) (42/50)
+[2026-03-13T15:25:21.498+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_44 stored as values in memory (estimated size 46.0 B, free 433.0 MiB)
+[2026-03-13T15:25:21.501+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 40.0 in stage 4.0 (TID 44). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.503+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_45 stored as values in memory (estimated size 46.0 B, free 433.0 MiB)
+[2026-03-13T15:25:21.508+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_44 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.509+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_45 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.510+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 0 (0.0 B) non-empty blocks including 0 (0.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.511+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-03-13T15:25:21.512+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 40.0 in stage 4.0 (TID 44) in 304 ms on eea3ad904adb (executor driver) (43/50)
+[2026-03-13T15:25:21.515+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 41.0 in stage 4.0 (TID 45). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.518+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 41.0 in stage 4.0 (TID 45) in 291 ms on eea3ad904adb (executor driver) (44/50)
+[2026-03-13T15:25:21.520+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_46 stored as values in memory (estimated size 46.0 B, free 433.0 MiB)
+[2026-03-13T15:25:21.527+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_46 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.541+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_48 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:21.543+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_48 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.556+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_47 stored as values in memory (estimated size 46.0 B, free 433.1 MiB)
+[2026-03-13T15:25:21.558+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_47 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.563+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 44.0 in stage 4.0 (TID 47). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.564+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 44.0 in stage 4.0 (TID 47) in 236 ms on eea3ad904adb (executor driver) (45/50)
+[2026-03-13T15:25:21.565+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 45.0 in stage 4.0 (TID 48). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.566+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 45.0 in stage 4.0 (TID 48) in 225 ms on eea3ad904adb (executor driver) (46/50)
+[2026-03-13T15:25:21.568+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 46.0 in stage 4.0 (TID 49). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.572+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 46.0 in stage 4.0 (TID 49) in 204 ms on eea3ad904adb (executor driver) (47/50)
+[2026-03-13T15:25:21.575+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block rdd_21_49 stored as values in memory (estimated size 46.0 B, free 433.2 MiB)
+[2026-03-13T15:25:21.576+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added rdd_21_49 in memory on eea3ad904adb:44463 (size: 46.0 B, free: 434.2 MiB)
+[2026-03-13T15:25:21.584+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 48.0 in stage 4.0 (TID 51). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.586+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 48.0 in stage 4.0 (TID 51) in 162 ms on eea3ad904adb (executor driver) (48/50)
+[2026-03-13T15:25:21.601+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 47.0 in stage 4.0 (TID 50). 5346 bytes result sent to driver
+[2026-03-13T15:25:21.603+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 47.0 in stage 4.0 (TID 50) in 211 ms on eea3ad904adb (executor driver) (49/50)
+[2026-03-13T15:25:21.615+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 49.0 in stage 4.0 (TID 52). 5389 bytes result sent to driver
+[2026-03-13T15:25:21.616+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 49.0 in stage 4.0 (TID 52) in 145 ms on eea3ad904adb (executor driver) (50/50)
+[2026-03-13T15:25:21.617+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSchedulerImpl: Removed TaskSet 4.0, whose tasks have all completed, from pool
+[2026-03-13T15:25:21.618+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO DAGScheduler: ShuffleMapStage 4 ($anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128) finished in 2.650 s
+[2026-03-13T15:25:21.618+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO DAGScheduler: looking for newly runnable stages
+[2026-03-13T15:25:21.619+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO DAGScheduler: running: Set()
+[2026-03-13T15:25:21.620+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO DAGScheduler: waiting: Set()
+[2026-03-13T15:25:21.621+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO DAGScheduler: failed: Set()
+[2026-03-13T15:25:21.655+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO SparkContext: Starting job: $anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128
+[2026-03-13T15:25:21.657+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO DAGScheduler: Got job 5 ($anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128) with 1 output partitions
+[2026-03-13T15:25:21.658+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO DAGScheduler: Final stage: ResultStage 7 ($anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128)
+[2026-03-13T15:25:21.660+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 6)
+[2026-03-13T15:25:21.662+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO DAGScheduler: Missing parents: List()
+[2026-03-13T15:25:21.663+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO DAGScheduler: Submitting ResultStage 7 (MapPartitionsRDD[27] at $anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128), which has no missing parents
+[2026-03-13T15:25:21.670+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 532.0 KiB, free 432.7 MiB)
+[2026-03-13T15:25:21.672+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 124.2 KiB, free 432.6 MiB)
+[2026-03-13T15:25:21.673+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on eea3ad904adb:44463 (size: 124.2 KiB, free: 434.1 MiB)
+[2026-03-13T15:25:21.674+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO SparkContext: Created broadcast 7 from broadcast at DAGScheduler.scala:1611
+[2026-03-13T15:25:21.674+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 7 (MapPartitionsRDD[27] at $anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128) (first 15 tasks are for partitions Vector(0))
+[2026-03-13T15:25:21.675+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSchedulerImpl: Adding task set 7.0 with 1 tasks resource profile 0
+[2026-03-13T15:25:21.676+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Starting task 0.0 in stage 7.0 (TID 53) (eea3ad904adb, executor driver, partition 0, NODE_LOCAL, 9548 bytes)
+[2026-03-13T15:25:21.678+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Running task 0.0 in stage 7.0 (TID 53)
+[2026-03-13T15:25:21.689+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Getting 50 (4.7 KiB) non-empty blocks including 50 (4.7 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-03-13T15:25:21.690+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-03-13T15:25:21.710+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO CodeGenerator: Code generated in 5.019499 ms
+[2026-03-13T15:25:21.743+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO CodeGenerator: Code generated in 24.328135 ms
+[2026-03-13T15:25:21.762+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Executor: Finished task 0.0 in stage 7.0 (TID 53). 6947 bytes result sent to driver
+[2026-03-13T15:25:21.764+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSetManager: Finished task 0.0 in stage 7.0 (TID 53) in 89 ms on eea3ad904adb (executor driver) (1/1)
+[2026-03-13T15:25:21.765+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSchedulerImpl: Removed TaskSet 7.0, whose tasks have all completed, from pool
+[2026-03-13T15:25:21.767+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO DAGScheduler: ResultStage 7 ($anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128) finished in 0.104 s
+[2026-03-13T15:25:21.769+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO DAGScheduler: Job 5 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-03-13T15:25:21.770+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO TaskSchedulerImpl: Killing all running tasks in stage 7: Stage finished
+[2026-03-13T15:25:21.772+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO DAGScheduler: Job 5 finished: $anonfun$recordDeltaOperationInternal$1 at DatabricksLogging.scala:128, took 0.110980 s
+[2026-03-13T15:25:21.810+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO CodeGenerator: Code generated in 28.231174 ms
+[2026-03-13T15:25:21.813+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO Snapshot: [tableId=a03bcd7d-d3fe-4b56-b63d-a6deef16e2e0] DELTA: Done
+[2026-03-13T15:25:21.841+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO OptimisticTransaction: [tableId=69fb8346,txnId=626c8ff5] Committed delta #0 to s3a://salam/delta_cedvel_1/_delta_log
+[2026-03-13T15:25:21.848+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO SparkContext: SparkContext is stopping with exitCode 0.
+[2026-03-13T15:25:21.873+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO SparkUI: Stopped Spark web UI at http://eea3ad904adb:4040
+[2026-03-13T15:25:21.891+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+[2026-03-13T15:25:21.935+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO MemoryStore: MemoryStore cleared
+[2026-03-13T15:25:21.936+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManager: BlockManager stopped
+[2026-03-13T15:25:21.939+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO BlockManagerMaster: BlockManagerMaster stopped
+[2026-03-13T15:25:21.942+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+[2026-03-13T15:25:21.962+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:21 INFO SparkContext: Successfully stopped SparkContext
+[2026-03-13T15:25:22.242+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:22 INFO ShutdownHookManager: Shutdown hook called
+[2026-03-13T15:25:22.242+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:22 INFO ShutdownHookManager: Deleting directory /tmp/spark-46d75544-8980-4431-8073-90f79f9fe2ae
+[2026-03-13T15:25:22.255+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:22 INFO ShutdownHookManager: Deleting directory /tmp/spark-46d75544-8980-4431-8073-90f79f9fe2ae/pyspark-d7a74ff0-1a2f-4fba-ac27-b442a1dd6297
+[2026-03-13T15:25:22.263+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:22 INFO ShutdownHookManager: Deleting directory /tmp/spark-257d87f8-87cb-4cd3-80e2-d0fb36b7f54f
+[2026-03-13T15:25:22.280+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:22 INFO MetricsSystemImpl: Stopping s3a-file-system metrics system...
+[2026-03-13T15:25:22.281+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:22 INFO MetricsSystemImpl: s3a-file-system metrics system stopped.
+[2026-03-13T15:25:22.282+0000] {spark_submit.py:644} INFO - 26/03/13 15:25:22 INFO MetricsSystemImpl: s3a-file-system metrics system shutdown complete.
+[2026-03-13T15:25:22.431+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-03-13T15:25:22.432+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=master_etl_and_vacuum_dag, task_id=run_ingest_job, run_id=manual__2026-03-13T15:22:20.007941+00:00, map_index=0, execution_date=20260313T152220, start_date=20260313T152454, end_date=20260313T152522
+[2026-03-13T15:25:22.511+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-03-13T15:25:22.529+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
